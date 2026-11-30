@@ -45,6 +45,12 @@ export function SearchField({
     setCursor(0);
   }, [query]);
 
+  // Jeder Zwischenstand geht an die Zählung von moosburg.eu, die daraus den
+  // gesuchten Begriff macht. Gezählt wird er dort ohne Bezug zum Besuch.
+  useEffect(() => {
+    if (q) window.zaehl?.melde?.("suche", { q, n: results.length });
+  }, [q, results.length]);
+
   useEffect(() => {
     function onClick(e: MouseEvent) {
       if (wrapperRef.current && !wrapperRef.current.contains(e.target as Node)) {
