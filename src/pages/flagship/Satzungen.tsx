@@ -127,7 +127,7 @@ export function Satzungen() {
       </section>
 
       <article className="mx-auto max-w-7xl px-4 py-12 lg:px-8 lg:py-16">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           {/* ── Main column ─────────────────────────────────────────── */}
           <div className="space-y-12">
 
@@ -200,7 +200,7 @@ export function Satzungen() {
                             <DownloadSimple className="h-4 w-4" weight="regular" />
                             {s.title} herunterladen (PDF)
                           </a>
-                          <dl className="grid gap-1 text-xs text-ink-muted sm:grid-cols-2">
+                          <dl className="grid grid-cols-1 gap-1 text-xs text-ink-muted sm:grid-cols-2">
                             {s.inkrafttreten && (
                               <div className="flex items-center gap-1.5">
                                 <Calendar className="h-3 w-3" weight="regular" />

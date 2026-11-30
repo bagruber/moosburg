@@ -159,7 +159,7 @@ export function Kontakt() {
       />
 
       <article className="mx-auto max-w-7xl px-4 py-12 lg:px-8 lg:py-16">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           {/* Main column */}
           <div className="space-y-14">
             {/* ── Section 1: Organigramm ─────────────────────────── */}
@@ -197,7 +197,7 @@ export function Kontakt() {
                           <p className="text-sm text-ink-soft">{abt.lead}</p>
                         </div>
                       </div>
-                      <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                      <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
                         {sgsInAbt.map(({ sg, count }) => {
                           const SgIcon = SG_ICONS[sg.name] ?? Buildings;
                           const isActive = filterSg === sg.name;
@@ -299,7 +299,7 @@ export function Kontakt() {
                 </p>
               )}
 
-              <div className="mt-6 grid gap-3 sm:grid-cols-2">
+              <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {filtered.map((p) => (
                   <AnsprechpartnerCard key={p.id} person={p} variant="compact" />
                 ))}

@@ -126,7 +126,7 @@ export function AnsprechpartnerCard({
           {person.email && (
             <div className="flex items-start gap-2">
               <Envelope className="mt-0.5 h-4 w-4 shrink-0 text-ink-muted" weight="regular" />
-              <a href={`mailto:${person.email}`} className="text-ink hover:text-red-700">
+              <a href={`mailto:${person.email}`} className="break-all text-ink hover:text-red-700">
                 {person.email}
               </a>
             </div>

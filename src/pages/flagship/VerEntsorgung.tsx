@@ -173,7 +173,7 @@ export function VerEntsorgung() {
       </nav>
 
       <article className="mx-auto max-w-7xl px-4 py-12 lg:px-8 lg:py-16">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           {/* ── Main column ─────────────────────────────────────────── */}
           <div className="space-y-16">
 
@@ -216,7 +216,7 @@ export function VerEntsorgung() {
                   <h3 className="card-title text-xl text-ink">Wertstoffhof</h3>
                   <span className="text-sm text-ink-muted">— Sperrmüll, Elektro, Grünschnitt, Bauschutt</span>
                 </div>
-                <div className="mt-4 grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+                <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
                   <div className="rounded-xl border border-ink-line/50 bg-white p-5">
                     <dl className="space-y-2 text-sm">
                       <div className="flex items-start gap-2">
@@ -305,7 +305,7 @@ export function VerEntsorgung() {
                 <h2 className="headline text-2xl lg:text-3xl text-ink">Wasser & Abwasser</h2>
               </div>
 
-              <div className="mt-6 grid gap-4 md:grid-cols-2">
+              <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
                 <EinrichtungCard data={WASSERWERK} accent="rb-6" />
                 <EinrichtungCard data={KLAERANLAGE} accent="rb-6" />
               </div>
@@ -377,7 +377,7 @@ export function VerEntsorgung() {
                   <span>= Papiercontainer vorhanden</span>
                 </div>
 
-                <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {ALTGLAS_STANDORTE.map((s) => (
                     <li
                       key={s.strasse}
@@ -409,7 +409,7 @@ export function VerEntsorgung() {
                 <p className="mt-1 text-sm text-ink-soft">
                   Eine Auswahl der aktuellen Standorte, fehlt eine? <Link to="/mitgestalten/maengel-melden" className="text-red-700 hover:underline">Melden Sie es uns</Link>.
                 </p>
-                <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {HUNDEKOT_STANDORTE.map((s) => (
                     <li
                       key={s}
