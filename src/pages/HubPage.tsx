@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { ArrowRight } from "@phosphor-icons/react";
 import { hubs, routesForHub, type Hub } from "@/routes";
@@ -50,6 +51,10 @@ export function HubPage() {
   const { hub: hubParam } = useParams();
   const hub = hubParam as Hub;
   const meta = hubs[hub];
+
+  useEffect(() => {
+    if (!meta) window.zaehl?.melde?.("nf");
+  }, [meta, hub]);
 
   if (!meta) {
     return (

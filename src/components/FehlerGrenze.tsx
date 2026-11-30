@@ -16,6 +16,12 @@ export class FehlerGrenze extends Component<
     return { fehler: true };
   }
 
+  // Ein hier gefangener Fehler erreicht window.onerror nicht mehr, die Zählung
+  // von moosburg.eu erführe also nichts davon.
+  componentDidCatch(fehler: Error) {
+    window.zaehl?.melde?.("fehler", { m: fehler.message });
+  }
+
   // Die Meldung gilt der Seite, nicht dem Besuch: Wer über die Navigation
   // weitergeht, soll die nächste Seite sehen. Über `key` ginge das auch, baute
   // aber jeden Seiteninhalt bei jedem Adresswechsel neu auf.

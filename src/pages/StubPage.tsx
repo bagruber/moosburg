@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { ArrowRight, Envelope, Phone } from "@phosphor-icons/react";
 import { findRoute, hubs, routesForHub } from "@/routes";
@@ -10,6 +11,10 @@ export function StubPage() {
   const params = useParams();
   const slug = params["*"] ? `${params.hub}/${params["*"]}` : params.hub!;
   const route = findRoute(slug);
+
+  useEffect(() => {
+    if (!route) window.zaehl?.melde?.("nf");
+  }, [route, slug]);
 
   if (!route) {
     return (

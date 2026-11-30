@@ -3,7 +3,9 @@ import { useLocation } from "react-router-dom";
 
 declare global {
   interface Window {
-    zaehl?: (pfad: string) => void;
+    zaehl?: ((pfad: string) => void) & {
+      melde?: (was: "nf" | "fehler", angaben?: { m: string }) => void;
+    };
   }
 }
 
