@@ -5,9 +5,15 @@ import { Link } from "react-router-dom";
  * Fängt Fehler beim Rendern des Seiteninhalts. Ohne sie leert React den ganzen
  * Baum, und unter einer Stadtadresse steht eine weiße Fläche. Eine Klasse, weil
  * React dafür keinen Hook anbietet.
+ *
+ * Sie steht an zwei Stellen, weil eine Grenze nur fängt, was unter ihr liegt:
+ * in PageLayout um den Inhalt, und in App um alle Seiten. Jede Seite baut ihr
+ * PageLayout selbst, ein Fehler in ihrem eigenen Rumpf entsteht also oberhalb
+ * der inneren Grenze. Die äußere bekommt mit `rahmen` den Seitenrahmen mit,
+ * damit über der Meldung weiter die Navigation steht.
  */
 export class FehlerGrenze extends Component<
-  { pfad: string; children: React.ReactNode },
+  { pfad: string; rahmen?: React.ComponentType<{ children: React.ReactNode }>; children: React.ReactNode },
   { fehler: boolean }
 > {
   state = { fehler: false };
@@ -31,7 +37,8 @@ export class FehlerGrenze extends Component<
 
   render() {
     if (!this.state.fehler) return this.props.children;
-    return (
+    const Rahmen = this.props.rahmen;
+    const meldung = (
       <div role="alert" className="mx-auto max-w-7xl px-4 py-16 lg:px-8 lg:py-24">
         <h1 className="headline text-3xl text-ink lg:text-4xl">
           Diese Seite lässt sich gerade nicht anzeigen
@@ -54,5 +61,6 @@ export class FehlerGrenze extends Component<
         </div>
       </div>
     );
+    return Rahmen ? <Rahmen>{meldung}</Rahmen> : meldung;
   }
 }

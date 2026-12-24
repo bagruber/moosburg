@@ -1,4 +1,6 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
+import { FehlerGrenze } from "@/components/FehlerGrenze";
+import { PageLayout } from "@/components/PageLayout";
 import { HomePage } from "@/pages/HomePage";
 import { HubPage } from "@/pages/HubPage";
 import { StubPage } from "@/pages/StubPage";
@@ -55,6 +57,15 @@ import { StadtKarte } from "@/pages/flagship/StadtKarte";
 import { Konzept } from "@/pages/Konzept";
 
 export default function App() {
+  const { pathname } = useLocation();
+  return (
+    <FehlerGrenze pfad={pathname} rahmen={PageLayout}>
+      <Seiten />
+    </FehlerGrenze>
+  );
+}
+
+function Seiten() {
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
