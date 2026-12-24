@@ -28,6 +28,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm run build
+      # Jede Seite des Builds einmal im Chrome des Runners, siehe scripts/rauchtest.mjs.
+      - run: pnpm run rauchtest
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

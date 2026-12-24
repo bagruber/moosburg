@@ -37,6 +37,10 @@ jobs:
         env:
           SITE_URL: https://moosburg.eu/stadt
 
+      # Jede Seite des Builds einmal im Chrome des Runners, bevor etwas
+      # hochgeladen wird. tsc und der Build sehen Laufzeitfehler nicht.
+      - run: pnpm run rauchtest
+
       # Das Repo nutzt BrowserRouter, also echte Pfade. Ohne diese Regel
       # liefert der Server bei /stadt/rathaus/notfall einen 404, weil die
       # Datei nicht existiert. Der 404.html-Trick im Repo loest das nur fuer
