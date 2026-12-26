@@ -12,7 +12,7 @@
  *   - die Fehlergrenze zeigt statt ihres Inhalts,
  *   - keinen Text in #inhalt hat,
  *   - den Hinweis „Konzeptvorschlag“ nicht trägt,
- *   - eine eigene Datei mit 400 oder mehr beantwortet bekommt.
+ *   - eine eigene Datei nicht bekommt (400 oder mehr, oder index.html an ihrer Stelle).
  *
  * Die Adressen kommen aus `dist/sitemap.xml`, die der Build aus der
  * Routentabelle schreibt; dazu die beiden Seiten, die dort bewusst fehlen.
@@ -87,8 +87,13 @@ try {
   seite.on("console", (m) => {
     if (m.type() === "error" && !m.text().startsWith("Failed to load resource")) fehler.push(`Konsole: ${m.text().slice(0, 200)}`);
   });
+  // `vite preview` beantwortet eine fehlende Datei mit index.html und 200.
+  // Eine eigene Datei, die als HTML kommt, obwohl sie nicht die Seite ist, fehlt also.
   seite.on("response", (r) => {
-    if (r.status() >= 400 && r.url().startsWith(herkunft + base)) fehler.push(`${r.status()} ${r.url().slice(herkunft.length)}`);
+    if (!r.url().startsWith(herkunft + base)) return;
+    const pfad = r.url().slice(herkunft.length);
+    if (r.status() >= 400) fehler.push(`${r.status()} ${pfad}`);
+    else if (r.request().resourceType() !== "document" && (r.headers()["content-type"] ?? "").includes("text/html")) fehler.push(`fehlt: ${pfad}`);
   });
 
   for (const pfad of pfade) {
