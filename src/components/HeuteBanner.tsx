@@ -10,6 +10,7 @@ import {
 import { upcomingEvents } from "@/routes";
 import { Beispiel } from "./Beispiel";
 import { cn } from "@/lib/cn";
+import { inSaison } from "@/lib/datum";
 
 /**
  * Kompaktes "Heute in Moosburg"-Widget, das am Anfang jeder Mein-Moosburg-
@@ -39,19 +40,8 @@ const SEASON: SeasonTip[] = [
   { label: "Wochenmarkt jeden Samstag",   to: "/mein-moosburg/einkaufen#wochenmarkt", from: [1, 1], to_: [12, 31] },
 ];
 
-function inSeason(now: Date, tip: SeasonTip): boolean {
-  const m = now.getMonth() + 1;
-  const d = now.getDate();
-  const cur = m * 100 + d;
-  const fr = tip.from[0] * 100 + tip.from[1];
-  const to = tip.to_[0] * 100 + tip.to_[1];
-  // Handle ranges that wrap year-end (winter)
-  if (fr <= to) return cur >= fr && cur <= to;
-  return cur >= fr || cur <= to;
-}
-
 function pickSeasonTip(now: Date): SeasonTip {
-  const candidates = SEASON.filter((t) => inSeason(now, t));
+  const candidates = SEASON.filter((t) => inSaison(now, t.from, t.to_));
   // Prefer the more specific tip (i.e. NOT the perennial Wochenmarkt) if more
   // than one matches.
   return candidates.find((t) => !t.label.startsWith("Wochenmarkt")) ?? candidates[0] ?? SEASON[SEASON.length - 1];

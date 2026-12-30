@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { MagnifyingGlass, ArrowElbowDownLeft, X } from "@phosphor-icons/react";
-import { allSearchEntries } from "@/routes";
+import { leistungsIndex, seitenIndex, suche, type Sucheintrag } from "@/lib/suche";
 import { cn } from "@/lib/cn";
 
 type Variant = "hero" | "compact";
@@ -20,30 +20,46 @@ export function SearchField({
   const [cursor, setCursor] = useState(0);
   const navigate = useNavigate();
   const wrapperRef = useRef<HTMLDivElement>(null);
-  const entries = useMemo(() => allSearchEntries(), []);
+  const listeId = useId();
+  const [leistungen, setLeistungen] = useState<Sucheintrag[]>([]);
+  const entries = useMemo(() => [...seitenIndex(), ...leistungen], [leistungen]);
+
+  // Der Aufgabenkatalog mit seinen 139 Leistungen kommt erst, wenn jemand das
+  // Feld betritt. Er liegt in derselben Datei wie die Ansprechpersonen, und die
+  // soll nicht jede Seite mitladen. Bis er da ist, findet die Suche die Seiten.
+  const katalogAngefordert = useRef(false);
+  function ladeLeistungen() {
+    if (katalogAngefordert.current) return;
+    katalogAngefordert.current = true;
+    import("@/data/ansprechpartner").then(
+      (m) => setLeistungen(leistungsIndex(Object.keys(m.aufgabenToAnsprechpartner))),
+      () => {
+        katalogAngefordert.current = false;
+      },
+    );
+  }
 
   const q = query.trim().toLowerCase();
-  const results = useMemo(() => {
-    if (!q) return [];
-    return entries
-      .map((e) => {
-        const titleLower = e.title.toLowerCase();
-        const titleIdx = titleLower.indexOf(q);
-        const kwIdx = e.keywords.indexOf(q);
-        if (titleIdx === -1 && kwIdx === -1) return null;
-        // Title match ranks higher; earlier positions rank higher
-        const score = titleIdx !== -1 ? titleIdx : 1000 + kwIdx;
-        return { entry: e, score };
-      })
-      .filter((r): r is { entry: (typeof entries)[number]; score: number } => r !== null)
-      .sort((a, b) => a.score - b.score)
-      .slice(0, 8)
-      .map((r) => r.entry);
-  }, [q, entries]);
+  const results = useMemo(() => suche(entries, q), [q, entries]);
+  const offen = open && q !== "";
+  const optionId = (i: number) => `${listeId}-${i}`;
 
   useEffect(() => {
     setCursor(0);
   }, [query]);
+
+  // Die Liste ist niedriger als acht Treffer. Wer mit den Pfeiltasten nach
+  // unten geht, soll die markierte Zeile sehen. Bewegt wird nur die Liste:
+  // scrollIntoView würde am Handy die ganze Seite mitziehen.
+  useEffect(() => {
+    const option = document.getElementById(`${listeId}-${cursor}`);
+    const liste = option?.parentElement;
+    if (!option || !liste) return;
+    const o = option.getBoundingClientRect();
+    const l = liste.getBoundingClientRect();
+    if (o.top < l.top) liste.scrollTop -= l.top - o.top;
+    else if (o.bottom > l.bottom) liste.scrollTop += o.bottom - l.bottom;
+  }, [cursor, listeId]);
 
   // Jeder Zwischenstand geht an die Zählung von moosburg.eu, die daraus den
   // gesuchten Begriff macht. Gezählt wird er dort ohne Bezug zum Besuch.
@@ -119,11 +135,18 @@ export function SearchField({
             setQuery(e.target.value);
             setOpen(true);
           }}
-          onFocus={() => query && setOpen(true)}
+          onFocus={() => {
+            ladeLeistungen();
+            if (query) setOpen(true);
+          }}
           onKeyDown={onKeyDown}
           placeholder={placeholder}
+          role="combobox"
           aria-label="Suche"
-          aria-expanded={open && results.length > 0}
+          aria-autocomplete="list"
+          aria-expanded={offen && results.length > 0}
+          aria-controls={listeId}
+          aria-activedescendant={offen && results[cursor] ? optionId(cursor) : undefined}
           autoComplete="off"
           className={cn(
             "w-full bg-transparent outline-none",
@@ -152,7 +175,7 @@ export function SearchField({
         )}
       </div>
 
-      {open && q && (
+      {offen && (
         <div
           className={cn(
             "absolute left-0 right-0 z-50 mt-2 overflow-hidden rounded-md border border-ink-line bg-white shadow-lift",
@@ -177,35 +200,42 @@ export function SearchField({
           ) : (
             <>
               <div className="flex items-center justify-between border-b border-ink-line/60 bg-cream-dark px-4 py-2 text-[11px] text-ink-muted">
-                <span>{results.length} {results.length === 1 ? "Treffer" : "Treffer"}</span>
+                <span role="status">{results.length} Treffer</span>
                 <span className="flex items-center gap-1">
                   <ArrowElbowDownLeft className="h-3 w-3" weight="regular" />
                   zum Öffnen
                 </span>
               </div>
-              <ul role="listbox" className="max-h-[360px] overflow-y-auto">
+              {/* Die Optionen sind selbst das Klickziel. Ein Knopf darin wäre für
+                  Screenreader ein zweites Bedienelement in jeder Zeile, und der
+                  Fokus bleibt ohnehin im Eingabefeld (aria-activedescendant). */}
+              <ul id={listeId} role="listbox" aria-label="Suchtreffer" className="max-h-[360px] overflow-y-auto">
                 {results.map((r, i) => (
-                  <li key={r.slug} role="option" aria-selected={i === cursor}>
-                    <button
-                      onMouseEnter={() => setCursor(i)}
-                      onClick={() => goTo(r.slug)}
+                  <li
+                    key={r.slug}
+                    id={optionId(i)}
+                    role="option"
+                    aria-selected={i === cursor}
+                    onMouseEnter={() => setCursor(i)}
+                    // Der Fokus bleibt im Feld, sonst sagt der Screenreader die Seite neu an.
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => goTo(r.slug)}
+                    className={cn(
+                      "flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-left transition",
+                      i === cursor ? "bg-cream-dark" : "hover:bg-cream-dark/60",
+                    )}
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="card-title text-sm text-ink">{highlight(r.title)}</div>
+                      <div className="mt-0.5 text-xs text-ink-muted">{r.context}</div>
+                    </div>
+                    <ArrowElbowDownLeft
                       className={cn(
-                        "flex w-full items-center gap-3 px-4 py-3 text-left transition",
-                        i === cursor ? "bg-cream-dark" : "hover:bg-cream-dark/60",
+                        "h-4 w-4 transition",
+                        i === cursor ? "text-red-700" : "text-ink-line",
                       )}
-                    >
-                      <div className="min-w-0 flex-1">
-                        <div className="card-title text-sm text-ink">{highlight(r.title)}</div>
-                        <div className="mt-0.5 text-xs text-ink-muted">{r.context}</div>
-                      </div>
-                      <ArrowElbowDownLeft
-                        className={cn(
-                          "h-4 w-4 transition",
-                          i === cursor ? "text-red-700" : "text-ink-line",
-                        )}
-                        weight="regular"
-                      />
-                    </button>
+                      weight="regular"
+                    />
                   </li>
                 ))}
               </ul>

@@ -18,6 +18,7 @@ import { BeispielAblauf, FeldFehler, type AblaufSchritt } from "@/components/Bei
 import { findRoute } from "@/routes";
 import { useAppState } from "@/state/AppState";
 import { cn } from "@/lib/cn";
+import { heuteInMoosburg, isoTag, naechsteWerktage } from "@/lib/datum";
 import { AnsprechpartnerStrip } from "@/components/AnsprechpartnerCard";
 import { Klecks } from "@/components/Klecks";
 
@@ -123,25 +124,6 @@ const categories: ServiceCategory[] = [
   },
 ];
 
-/**
- * Die nächsten Werktage ab morgen. „Heute“ ist der Tag in Moosburg und nicht
- * der des Geräts, sonst böte der Kalender kurz nach Mitternacht einen Tag an,
- * der im Rathaus schon läuft. Feiertage kennt die Liste nicht.
- */
-function nextWorkingDays(count = 14): Date[] {
-  const heute = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
-  const start = new Date(`${heute}T00:00:00`);
-  const out: Date[] = [];
-  let d = new Date(start);
-  d.setDate(d.getDate() + 1); // start tomorrow
-  while (out.length < count) {
-    const dow = d.getDay();
-    if (dow !== 0 && dow !== 6) out.push(new Date(d));
-    d.setDate(d.getDate() + 1);
-  }
-  return out;
-}
-
 /** Slot pattern depends on service category — passes have longer slots. */
 function slotsFor(category: string): string[] {
   if (category === "kfz") return ["08:00", "08:35", "09:10", "10:30", "11:05", "13:15", "13:50", "14:25", "15:00"];
@@ -152,8 +134,6 @@ function slotsFor(category: string): string[] {
 
 const formatDate = (d: Date) =>
   d.toLocaleDateString("de-DE", { weekday: "long", day: "2-digit", month: "long", year: "numeric" });
-
-const isoDate = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
 const feld = "mt-1.5 w-full rounded-md border border-ink-line bg-white p-3 text-sm outline-none focus:border-red-500 aria-invalid:border-red-700";
 
@@ -180,7 +160,7 @@ export function TerminBuchen() {
 
   const cat = useMemo(() => categories.find((c) => c.id === catId) ?? null, [catId]);
   const service = useMemo(() => cat?.items.find((s) => s.id === serviceId) ?? null, [cat, serviceId]);
-  const days = useMemo(() => nextWorkingDays(14), []);
+  const days = useMemo(() => naechsteWerktage(14, heuteInMoosburg()), []);
   const date = days[dateIdx];
   const slots = useMemo(() => (cat ? slotsFor(cat.id) : []), [cat]);
   const dauer = service?.durationOverride ?? cat?.duration;
@@ -564,7 +544,7 @@ export function TerminBuchen() {
           addBooking({
             category: cat.title,
             service: service.title,
-            date: isoDate(date),
+            date: isoTag(date),
             time: slot,
             location: cat.location,
           });

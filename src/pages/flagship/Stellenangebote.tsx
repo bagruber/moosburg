@@ -23,6 +23,7 @@ import { useAppState } from "@/state/AppState";
 import { jobs, allBereiche, allUmfang, type Bereich, type Umfang } from "@/data/jobs";
 import { findRoute } from "@/routes";
 import { cn } from "@/lib/cn";
+import { heuteInMoosburg, tageBis } from "@/lib/datum";
 import { Beispiel } from "@/components/Beispiel";
 
 const route = findRoute("rathaus/stellenangebote")!;
@@ -30,10 +31,7 @@ const route = findRoute("rathaus/stellenangebote")!;
 const formatDeadline = (iso: string) =>
   new Date(iso).toLocaleDateString("de-DE", { day: "2-digit", month: "long", year: "numeric" });
 
-const daysUntil = (iso: string) => {
-  const today = new Date("2026-04-25T00:00:00").getTime();
-  return Math.ceil((new Date(iso).getTime() - today) / (1000 * 60 * 60 * 24));
-};
+const daysUntil = (iso: string) => tageBis(iso, heuteInMoosburg());
 
 export function Stellenangebote() {
   const { profile, signedIn, watchedJobs, toggleWatchedJob } = useAppState();

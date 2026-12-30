@@ -11,6 +11,14 @@ import {
   Heartbeat,
 } from "@phosphor-icons/react";
 
+import { heuteInMoosburg, tagePlus } from "@/lib/datum";
+
+/**
+ * Die Stellen sind Beispiele. Ihre Fristen zählen deshalb ab dem heutigen Tag:
+ * Feste Daten vom Frühjahr standen im Herbst als „-229 Tage“ da.
+ */
+const frist = (tage: number) => tagePlus(heuteInMoosburg(), tage);
+
 export type Bereich =
   | "Verwaltung"
   | "Bauamt"
@@ -55,7 +63,7 @@ export const jobs: Job[] = [
     befristet: "zunächst befristet auf 2 Jahre, Übernahme möglich",
     newPosting: true,
     spotlight: true,
-    deadline: "2026-05-15",
+    deadline: frist(20),
     location: "Rathaus, 2. OG",
     icon: Tree,
     summary:
@@ -77,7 +85,7 @@ export const jobs: Job[] = [
     umfang: ["Vollzeit", "Teilzeit"],
     eingruppierung: "EG 8 TVöD",
     unbefristet: true,
-    deadline: "2026-05-08",
+    deadline: frist(6),
     closingSoon: true,
     location: "Bürgerbüro, EG",
     icon: Buildings,
@@ -100,7 +108,7 @@ export const jobs: Job[] = [
     vacancies: 3,
     unbefristet: true,
     newPosting: true,
-    deadline: "2026-06-30",
+    deadline: frist(66),
     location: "Drei-Rosen-Kindergarten, Pfettrach",
     icon: BabyCarriage,
     summary:
@@ -121,7 +129,7 @@ export const jobs: Job[] = [
     umfang: ["Vollzeit"],
     eingruppierung: "EG 11 TVöD",
     unbefristet: true,
-    deadline: "2026-05-31",
+    deadline: frist(36),
     location: "Bauamt, 2. OG",
     icon: Bridge,
     summary:
@@ -142,7 +150,7 @@ export const jobs: Job[] = [
     eingruppierung: "EG 9b TVöD",
     unbefristet: true,
     newPosting: true,
-    deadline: "2026-05-22",
+    deadline: frist(27),
     location: "Stadt-IT, Rathaus 2. OG",
     icon: Desktop,
     summary:
@@ -162,7 +170,7 @@ export const jobs: Job[] = [
     umfang: ["Vollzeit"],
     eingruppierung: "EG 5 TVöD",
     unbefristet: true,
-    deadline: "2026-05-20",
+    deadline: frist(25),
     location: "Bauhof Moosburg-Süd",
     icon: Shovel,
     summary:
@@ -181,7 +189,7 @@ export const jobs: Job[] = [
     umfang: ["Ausbildung"],
     eingruppierung: "Ausbildungsvergütung TVAöD",
     befristet: "3 Jahre, Ausbildungsbeginn September 2026",
-    deadline: "2026-06-15",
+    deadline: frist(51),
     location: "Rathaus + Berufsschule Freising",
     icon: GraduationCap,
     summary:
@@ -201,7 +209,7 @@ export const jobs: Job[] = [
     umfang: ["Teilzeit"],
     eingruppierung: "EG 5 TVöD · 50%",
     unbefristet: true,
-    deadline: "2026-05-12",
+    deadline: frist(4),
     closingSoon: true,
     location: "Stadtbibliothek Moosburg",
     icon: BookOpen,
@@ -218,7 +226,7 @@ export const jobs: Job[] = [
     umfang: ["Vollzeit"],
     eingruppierung: "EG 5 TVöD",
     befristet: "saisonal, März bis Oktober",
-    deadline: "2026-02-28",
+    deadline: frist(12),
     location: "Stadtgärtnerei",
     icon: Tree,
     summary:
@@ -233,7 +241,7 @@ export const jobs: Job[] = [
     umfang: ["Vollzeit"],
     eingruppierung: "S 8a TVöD-SuE",
     unbefristet: true,
-    deadline: "2026-06-30",
+    deadline: frist(66),
     location: "BRK Kinderhort Sonnenschein, Mühltalstraße",
     icon: BabyCarriage,
     external: true,
@@ -250,7 +258,7 @@ export const jobs: Job[] = [
     umfang: ["Vollzeit", "Teilzeit"],
     eingruppierung: "P 7 AVR Caritas",
     unbefristet: true,
-    deadline: "2026-07-15",
+    deadline: frist(81),
     location: "Haus St. Kastulus, Moosburg",
     icon: Heartbeat,
     external: true,

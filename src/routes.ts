@@ -50,6 +50,8 @@ import {
   Wrench,
 } from "@phosphor-icons/react";
 
+import { heuteInMoosburg } from "@/lib/datum";
+
 export type Hub = "rathaus" | "mein-moosburg" | "zu-besuch" | "mitgestalten";
 
 export type Route = {
@@ -413,36 +415,6 @@ export const themenSeiten: ThemenSeite[] = [
   { slug: "thema/fair-trade", title: "Fair-Trade-Stadt Moosburg", intro: "Moosburg als Fairtrade-Stadt: Geschäfte, Gastronomie und Einrichtungen, die fair gehandelte Produkte anbieten." },
 ];
 
-export type SearchEntry = { title: string; slug: string; context: string; keywords: string };
-
-export function allSearchEntries(): SearchEntry[] {
-  const hubEntries: SearchEntry[] = (Object.entries(hubs) as [Hub, typeof hubs[Hub]][]).map(([slug, h]) => ({
-    title: h.title,
-    slug,
-    context: "Hauptbereich",
-    keywords: `${h.title} ${h.tagline} ${h.intro}`.toLowerCase(),
-  }));
-  const routeEntries: SearchEntry[] = routes.map((r) => ({
-    title: r.title,
-    slug: r.slug,
-    context: hubs[r.hub].title,
-    keywords: `${r.title} ${r.intro}`.toLowerCase(),
-  }));
-  const lebenslagenEntries: SearchEntry[] = lebenslagen.map((l) => ({
-    title: l.title,
-    slug: l.slug,
-    context: "Lebenslage",
-    keywords: `${l.title} ${l.intro}`.toLowerCase(),
-  }));
-  const themenEntries: SearchEntry[] = themenSeiten.map((t) => ({
-    title: t.title,
-    slug: t.slug,
-    context: "Themenseite",
-    keywords: `${t.title} ${t.intro}`.toLowerCase(),
-  }));
-  return [...hubEntries, ...routeEntries, ...lebenslagenEntries, ...themenEntries];
-}
-
 export type EventItem = {
   date: string;
   day: string;
@@ -463,7 +435,7 @@ const events: EventItem[] = [
 // heraus, sonst steht ein Fest vom Frühjahr im Herbst als nächstes da. Gezählt
 // wird der Tag in Moosburg, ein Termin von heute bleibt also stehen. Die Liste
 // kann dadurch leer sein: wer sie zeigt, braucht dafür einen Satz.
-const heute = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
+const heute = heuteInMoosburg();
 export const upcomingEvents: EventItem[] = events.filter((e) => e.date >= heute);
 
 export function findRoute(slug: string): Route | undefined {

@@ -1,4 +1,4 @@
-import { defineConfig, type Plugin } from "vite";
+import { defineConfig, type Plugin } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath, URL } from "node:url";
@@ -34,5 +34,10 @@ export default defineConfig({
   plugins: [react(), tailwindcss(), phosphorTrimWeights()],
   resolve: {
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
+  },
+  // Das Icon-Paket besteht aus rund 1.500 einzelnen Dateien. Node lädt sie für
+  // die Tests einzeln, das kostete 18 Sekunden je Lauf; vorgebündelt ist es eine.
+  test: {
+    deps: { optimizer: { ssr: { enabled: true, include: ["@phosphor-icons/react"] } } },
   },
 });

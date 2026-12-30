@@ -12,6 +12,7 @@ import {
 import { PageHeader } from "@/components/PageHeader";
 import { findRoute } from "@/routes";
 import { cn } from "@/lib/cn";
+import { isoTag } from "@/lib/datum";
 import { Beispiel } from "@/components/Beispiel";
 
 const route = findRoute("mein-moosburg/veranstaltungen")!;
@@ -95,8 +96,7 @@ export function Veranstaltungen() {
     const cells: { date: string; day: number; inMonth: boolean }[] = [];
     for (let i = 0; i < total; i++) {
       const d = new Date(year, monthIdx, i - lead + 1);
-      const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-      cells.push({ date: iso, day: d.getDate(), inMonth: d.getMonth() === monthIdx });
+      cells.push({ date: isoTag(d), day: d.getDate(), inMonth: d.getMonth() === monthIdx });
     }
     return cells;
   }, [year, monthIdx]);

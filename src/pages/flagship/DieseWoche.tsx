@@ -27,6 +27,7 @@ import { TipCard } from "@/components/TipCard";
 import { Beispiel } from "@/components/Beispiel";
 import { findRoute, upcomingEvents } from "@/routes";
 import { useAppState } from "@/state/AppState";
+import { inSaison, kalenderwoche } from "@/lib/datum";
 
 const route = findRoute("mein-moosburg/diese-woche")!;
 
@@ -156,14 +157,8 @@ function feiertag(now: Date): string | null {
 }
 
 function pickSaison(now: Date): Saison {
-  const m = now.getMonth() + 1;
-  const d = now.getDate();
-  const cur = m * 100 + d;
   for (const s of SAISON) {
-    const fr = s.from[0] * 100 + s.from[1];
-    const to = s.to_[0] * 100 + s.to_[1];
-    const inSeason = fr <= to ? cur >= fr && cur <= to : cur >= fr || cur <= to;
-    if (inSeason && !s.label.startsWith("Wochenmarkt")) return s;
+    if (inSaison(now, s.from, s.to_) && !s.label.startsWith("Wochenmarkt")) return s;
   }
   return SAISON[SAISON.length - 1];
 }
@@ -186,14 +181,7 @@ export function DieseWoche() {
   const heutFeiertag = feiertag(now);
   const personalisiert = signedIn && (profile.hasChildren || profile.receivesPension || profile.newInTown);
 
-  // Compute calendar week
-  const ks = (() => {
-    const d = new Date(now);
-    d.setHours(0, 0, 0, 0);
-    d.setDate(d.getDate() + 4 - (d.getDay() || 7));
-    const yearStart = new Date(d.getFullYear(), 0, 1);
-    return Math.ceil((((+d - +yearStart) / 86400000) + 1) / 7);
-  })();
+  const ks = kalenderwoche(now);
 
   // Die nächsten vier Termine. Vergangene hat die Liste schon aussortiert, und
   // aufgefüllt wird nicht: lieber weniger Karten als ein Termin von gestern.

@@ -27,6 +27,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm test
       - run: pnpm run build
       # Jede Seite des Builds einmal im Chrome des Runners, siehe scripts/rauchtest.mjs.
       - run: pnpm run rauchtest

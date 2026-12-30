@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import {
   MagnifyingGlass,
   ArrowSquareOut,
@@ -242,14 +243,18 @@ function ServiceFallback() {
       <p className="text-sm text-ink-soft">
         Für diese Leistung ist <strong>kein Online-Vorgang</strong> hinterlegt. Bitte
         wenden Sie sich an die unten genannte Ansprechperson oder vereinbaren Sie einen{" "}
-        <a href="/moosburg/rathaus/termin-buchen" className="text-red-700 hover:underline">Termin</a>.
+        <Link to="/rathaus/termin-buchen" className="text-red-700 hover:underline">Termin</Link>.
       </p>
     </div>
   );
 }
 
 export function OnlineDienste() {
-  const [query, setQuery] = useState("");
+  // Die Suche im Kopf führt mit `?q=` hierher: Die Liste ist dann schon gefiltert.
+  const [params] = useSearchParams();
+  const vorgabe = params.get("q") ?? "";
+  const [query, setQuery] = useState(vorgabe);
+  useEffect(() => setQuery(vorgabe), [vorgabe]);
   const [onlyOnline, setOnlyOnline] = useState(false);
 
   const filtered = useMemo(() => {
@@ -373,7 +378,7 @@ export function OnlineDienste() {
                   .filter((p): p is NonNullable<typeof p> => !!p);
                 return (
                   <li key={aufgabe}>
-                    <details className="group rounded-lg border border-ink-line/50 bg-white open:shadow-soft">
+                    <details open={filtered.length === 1} className="group rounded-lg border border-ink-line/50 bg-white open:shadow-soft">
                       <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3 marker:content-none hover:bg-cream">
                         <CaretDown
                           className="h-4 w-4 shrink-0 text-ink-muted transition-transform group-open:rotate-180"
