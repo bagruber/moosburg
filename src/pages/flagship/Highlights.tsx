@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { MapPin, Clock, ArrowRight } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Reveal } from "@/components/Reveal";
@@ -11,7 +10,7 @@ const route = findRoute("zu-besuch/highlights")!;
 
 export function Highlights() {
   return (
-    <PageLayout>
+    <>
       <PageHeader
         title={route.title}
         intro={route.intro}
@@ -94,6 +93,6 @@ export function Highlights() {
           </Link>
         </div>
       </section>
-    </PageLayout>
+    </>
   );
 }

@@ -10,7 +10,8 @@
  *
  *   - einen Laufzeitfehler wirft oder einen in die Konsole schreibt,
  *   - die Fehlergrenze zeigt statt ihres Inhalts,
- *   - keinen Text in #inhalt hat,
+ *   - keinen Text in #inhalt hat oder dort bei der Lade-Rose stehen bleibt,
+ *   - im Tab denselben Titel trägt wie die Startseite,
  *   - den Hinweis „Konzeptvorschlag“ nicht trägt,
  *   - eine eigene Datei nicht bekommt (400 oder mehr, oder index.html an ihrer Stelle).
  *
@@ -96,16 +97,23 @@ try {
     else if (r.request().resourceType() !== "document" && (r.headers()["content-type"] ?? "").includes("text/html")) fehler.push(`fehlt: ${pfad}`);
   });
 
+  const startTitel = html.match(/<title>([^<]*)<\/title>/)[1];
   for (const pfad of pfade) {
     fehler = [];
     await seite.goto(herkunft + base.slice(0, -1) + pfad, { waitUntil: "load", timeout: 30000 });
     const text = await seite
-      .waitForFunction(() => document.querySelector("#inhalt")?.innerText.trim().length > 0, null, { timeout: 10000 })
+      // Jede Seite ist ein eigenes Stück Code. Solange es lädt, steht in #inhalt
+      // die Rose mit „Wird geladen“: Text ist da, die Seite nicht.
+      .waitForFunction(() => {
+        const inhalt = document.querySelector("#inhalt");
+        return inhalt && !inhalt.querySelector('[aria-busy="true"]') && inhalt.innerText.trim().length > 0;
+      }, null, { timeout: 10000 })
       .then(() => true, () => false);
     // Karten melden ihren Fehler erst, wenn Stil und Ebenen geladen sind.
     await seite.waitForTimeout((await seite.locator("canvas").count()) ? 2500 : 250);
 
-    if (!text) fehler.push("#inhalt ist leer");
+    if (!text) fehler.push("#inhalt ist leer oder lädt noch");
+    if (pfad !== "/" && (await seite.title()) === startTitel) fehler.push("Titel im Tab wie auf der Startseite");
     if (await seite.getByText("Diese Seite lässt sich gerade nicht anzeigen").count()) fehler.push("Fehlergrenze statt Inhalt");
     if (!(await seite.getByText("Konzeptvorschlag").count())) fehler.push("Hinweis „Konzeptvorschlag“ fehlt");
 

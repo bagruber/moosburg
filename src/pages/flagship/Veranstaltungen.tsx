@@ -9,7 +9,6 @@ import {
   SquaresFour,
   X,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { findRoute } from "@/routes";
 import { cn } from "@/lib/cn";
@@ -113,7 +112,7 @@ export function Veranstaltungen() {
   };
 
   return (
-    <PageLayout>
+    <>
       <PageHeader
         title={route.title}
         intro={route.intro}
@@ -320,6 +319,6 @@ export function Veranstaltungen() {
           </div>
         )}
       </section>
-    </PageLayout>
+    </>
   );
 }

@@ -12,7 +12,6 @@ import {
   CoatHanger,
   MapTrifold,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { findRoute } from "@/routes";
 import { firmen } from "@/data/firmen";
@@ -37,7 +36,7 @@ const WOHNEN_DEKO = firmen.filter((f) =>
 
 export function Wohnen() {
   return (
-    <PageLayout>
+    <>
       <PageHeader
         title={route.title}
         intro={route.intro}
@@ -245,7 +244,7 @@ export function Wohnen() {
           <aside />
         </div>
       </article>
-    </PageLayout>
+    </>
   );
 }
 

@@ -1,6 +1,5 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowSquareOut } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Kupferstich } from "@/components/Kupferstich";
 import { WappenHalb } from "@/components/WappenHalb";
@@ -13,6 +12,7 @@ import { Reveal } from "@/components/Reveal";
 import { staedte, stadtNachSlug, type Stadt } from "@/data/partnerstaedte";
 import { ladeRundblick, ladeWeg } from "@/lib/partnerDaten";
 import { datumKurz, partnerTage } from "@/lib/sonne";
+import { useSeitentitel } from "@/lib/seitentitel";
 import { useEffect, useState } from "react";
 
 /**
@@ -39,6 +39,7 @@ export function Partnerstadt() {
 }
 
 function Seite({ stadt }: { stadt: Stadt }) {
+  useSeitentitel(stadt.name);
   const [tage, setTage] = useState<string[] | null>(null);
 
   // Nur für die Sonnentage: Die Tabelle der Untergänge liegt in derselben
@@ -62,7 +63,7 @@ function Seite({ stadt }: { stadt: Stadt }) {
   const einwohner = { zahl: zahlTeil, jahr: jahrTeil };
 
   return (
-    <PageLayout>
+    <>
       <div className="mx-auto max-w-7xl px-4 pt-6 lg:px-8">
         <Breadcrumbs
           items={[
@@ -246,7 +247,7 @@ function Seite({ stadt }: { stadt: Stadt }) {
           Höhen: GEBCO 2020 und SRTM über opentopodata.org. Städte: GeoNames.
         </p>
       </section>
-    </PageLayout>
+    </>
   );
 }
 

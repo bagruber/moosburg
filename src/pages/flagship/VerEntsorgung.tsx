@@ -15,7 +15,6 @@ import {
   ArrowSquareOut,
   FileText,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { findRoute } from "@/routes";
 import { findAnsprechpartner } from "@/data/ansprechpartner";
@@ -156,7 +155,7 @@ export function VerEntsorgung() {
   const stanglmayr = findAnsprechpartner("stanglmayr-christian");
 
   return (
-    <PageLayout>
+    <>
       <PageHeader
         title={route.title}
         intro="Müllabfuhr, Wasser, Wertstoffhof, Container und alles, was die Stadt für Ihr Grundstück bereitstellt."
@@ -479,6 +478,6 @@ export function VerEntsorgung() {
           </aside>
         </div>
       </article>
-    </PageLayout>
+    </>
   );
 }

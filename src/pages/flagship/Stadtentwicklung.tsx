@@ -6,7 +6,6 @@ import {
   FileText,
   CalendarDots,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Reveal } from "@/components/Reveal";
@@ -47,7 +46,7 @@ export function Stadtentwicklung() {
   const liste = typ === "alle" ? PROJEKTE : PROJEKTE.filter((p) => p.typ === typ);
 
   return (
-    <PageLayout>
+    <>
       <PageHeader
         title={route.title}
         intro={route.intro}
@@ -150,7 +149,7 @@ export function Stadtentwicklung() {
           </div>
         </div>
       </section>
-    </PageLayout>
+    </>
   );
 }
 

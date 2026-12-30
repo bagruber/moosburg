@@ -11,7 +11,6 @@ import {
   CalendarDots,
   Check,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { findRoute } from "@/routes";
 import { AnsprechpartnerStrip } from "@/components/AnsprechpartnerCard";
@@ -198,7 +197,7 @@ function JourneyCard({ j }: { j: Journey }) {
 
 export function Bauen() {
   return (
-    <PageLayout>
+    <>
       <PageHeader
         title={route.title}
         intro={route.intro}
@@ -341,6 +340,6 @@ export function Bauen() {
           </aside>
         </div>
       </article>
-    </PageLayout>
+    </>
   );
 }

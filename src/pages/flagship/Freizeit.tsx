@@ -19,7 +19,6 @@ import {
   Confetti,
   CalendarDots,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHeader } from "@/components/SectionHeader";
 import { SpotlightSection } from "@/components/SpotlightSection";
@@ -148,7 +147,7 @@ export function Freizeit() {
   const { profile } = useAppState();
 
   return (
-    <PageLayout>
+    <>
       <PageHeader
         title={route.title}
         intro={route.intro}
@@ -407,7 +406,7 @@ export function Freizeit() {
           </div>
         </Reveal>
       </SpotlightSection>
-    </PageLayout>
+    </>
   );
 }
 

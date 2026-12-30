@@ -6,7 +6,6 @@ import {
   CaretRight,
   Clock,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Reveal } from "@/components/Reveal";
@@ -61,7 +60,7 @@ const STERBEURKUNDE_UNTERLAGEN = [
 
 export function Trauerfall() {
   return (
-    <PageLayout>
+    <>
       <PageHeader
         eyebrow="Lebenslage"
         title="Im Trauerfall"
@@ -165,7 +164,7 @@ export function Trauerfall() {
           </div>
         </div>
       </section>
-    </PageLayout>
+    </>
   );
 }
 

@@ -28,7 +28,6 @@ import {
   UsersThree,
   Wrench,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { findRoute } from "@/routes";
 import { ansprechpartner, sachgebiete, findAnsprechpartner } from "@/data/ansprechpartner";
@@ -151,7 +150,7 @@ export function Kontakt() {
   }));
 
   return (
-    <PageLayout>
+    <>
       <PageHeader
         title={route.title}
         intro={route.intro}
@@ -375,6 +374,6 @@ export function Kontakt() {
           </aside>
         </div>
       </article>
-    </PageLayout>
+    </>
   );
 }

@@ -15,7 +15,6 @@ import {
   GraduationCap,
   Bicycle,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { HeuteBanner } from "@/components/HeuteBanner";
 import { NavTab, type NavItem } from "@/components/SectionNav";
@@ -45,7 +44,7 @@ const CHRONIK: { date: string; event: string }[] = [
 
 export function Umwelt() {
   return (
-    <PageLayout>
+    <>
       <PageHeader
         title={route.title}
         intro={route.intro}
@@ -236,7 +235,7 @@ export function Umwelt() {
           </aside>
         </div>
       </article>
-    </PageLayout>
+    </>
   );
 }
 

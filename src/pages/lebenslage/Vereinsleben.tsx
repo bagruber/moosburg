@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { MagnifyingGlass, ArrowRight, CaretRight, UsersThree } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { SpotlightSection } from "@/components/SpotlightSection";
 import { SectionHeader } from "@/components/SectionHeader";
@@ -69,7 +68,7 @@ export function Vereinsleben() {
   );
 
   return (
-    <PageLayout>
+    <>
       <PageHeader
         eyebrow="Lebenslage"
         title="Vereinsleben"
@@ -191,7 +190,7 @@ export function Vereinsleben() {
           <RelatedLink to="/lebenslage/neu-in-moosburg" label="Neu in Moosburg" />
         </div>
       </section>
-    </PageLayout>
+    </>
   );
 }
 

@@ -13,7 +13,6 @@ import {
   RoadHorizon,
   Factory,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { SpotlightSection } from "@/components/SpotlightSection";
 import { SectionHeader } from "@/components/SectionHeader";
@@ -84,7 +83,7 @@ export function UnternehmenGewerbe() {
   const phase = PHASEN.find((p) => p.id === active)!;
 
   return (
-    <PageLayout>
+    <>
       <PageHeader
         eyebrow="Lebenslage"
         title="Unternehmen & Gewerbe"
@@ -215,7 +214,7 @@ export function UnternehmenGewerbe() {
           </div>
         </div>
       </section>
-    </PageLayout>
+    </>
   );
 }
 

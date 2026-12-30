@@ -12,7 +12,6 @@ import {
   Phone,
   CaretRight,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
 import { AnsprechpartnerStrip } from "@/components/AnsprechpartnerCard";
@@ -82,7 +81,7 @@ const BEDARFE: Bedarf[] = [
 
 export function PflegeAlter() {
   return (
-    <PageLayout>
+    <>
       <PageHeader
         eyebrow="Lebenslage"
         title="Pflege & Alter"
@@ -173,7 +172,7 @@ export function PflegeAlter() {
           <RelatedLink to="/lebenslage/trauerfall" label="Im Trauerfall" />
         </div>
       </section>
-    </PageLayout>
+    </>
   );
 }
 

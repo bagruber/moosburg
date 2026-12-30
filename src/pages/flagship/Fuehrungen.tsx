@@ -8,7 +8,6 @@ import {
   ArrowRight,
   Path,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHeader } from "@/components/SectionHeader";
 import { SpotlightSection } from "@/components/SpotlightSection";
@@ -24,7 +23,7 @@ export function Fuehrungen() {
   const liste = filter === "Alle" ? fuehrungen : fuehrungen.filter((f) => f.art === filter);
 
   return (
-    <PageLayout>
+    <>
       <PageHeader
         title={route.title}
         intro={route.intro}
@@ -144,7 +143,7 @@ export function Fuehrungen() {
           </div>
         </Reveal>
       </SpotlightSection>
-    </PageLayout>
+    </>
   );
 }
 

@@ -10,7 +10,6 @@ import {
   Lightning,
   Info,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHeader } from "@/components/SectionHeader";
 import { SpotlightSection } from "@/components/SpotlightSection";
@@ -65,7 +64,7 @@ const GRUPPEN: Gruppe[] = [
 
 export function AutoVerkehr() {
   return (
-    <PageLayout>
+    <>
       <PageHeader
         eyebrow="Lebenslage"
         title="Auto & Verkehr"
@@ -138,7 +137,7 @@ export function AutoVerkehr() {
           <AnsprechpartnerStrip keyword="Verkehr" heading="Ansprechpartner Verkehr & Ordnung" limit={2} />
         </div>
       </section>
-    </PageLayout>
+    </>
   );
 }
 

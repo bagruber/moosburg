@@ -12,7 +12,6 @@ import {
   Handshake,
   Warning,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { findRoute } from "@/routes";
 import { cn } from "@/lib/cn";
@@ -241,7 +240,7 @@ function SectionAnchor({ id, label, icon: Icon }: { id: string; label: string; i
 
 export function Notfall() {
   return (
-    <PageLayout>
+    <>
       <PageHeader
         title={route.title}
         intro="Die wichtigsten Nummern auf einen Blick, gegliedert nach Situation. Im akuten Notfall: oben 112 oder 110 tippen."
@@ -315,7 +314,7 @@ export function Notfall() {
           </section>
         </div>
       </article>
-    </PageLayout>
+    </>
   );
 }
 

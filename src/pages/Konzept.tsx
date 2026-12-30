@@ -21,7 +21,6 @@ import {
   Robot,
   Database,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Reveal } from "@/components/Reveal";
@@ -257,7 +256,7 @@ export function Konzept() {
   const maxEinwohner = Math.max(...einwohnerReihe.map((d) => d.wert));
 
   return (
-    <PageLayout>
+    <>
       <PageHeader
         eyebrow="Für das Projektteam"
         title="Konzept, Design und Technik"
@@ -1146,7 +1145,7 @@ export function Konzept() {
           Projekt-Repository unter <span className="font-mono text-ink-soft">docs/umsetzung</span>.
         </p>
       </section>
-    </PageLayout>
+    </>
   );
 }
 

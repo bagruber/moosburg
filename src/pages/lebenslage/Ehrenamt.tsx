@@ -6,7 +6,6 @@ import {
   IdentificationCard,
   Handshake,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { SpotlightSection } from "@/components/SpotlightSection";
 import { SectionHeader } from "@/components/SectionHeader";
@@ -58,7 +57,7 @@ export function Ehrenamt() {
   );
 
   return (
-    <PageLayout>
+    <>
       <PageHeader
         eyebrow="Lebenslage"
         title="Ehrenamt"
@@ -165,7 +164,7 @@ export function Ehrenamt() {
           <RelatedLink to="/lebenslage/pflege-alter" label="Pflege & Alter" icon />
         </div>
       </section>
-    </PageLayout>
+    </>
   );
 }
 

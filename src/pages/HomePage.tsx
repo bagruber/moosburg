@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, CalendarDots, MapPin, Clock } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { SectionHeader } from "@/components/SectionHeader";
 import { SearchField } from "@/components/SearchField";
 import { Reveal } from "@/components/Reveal";
@@ -407,7 +406,7 @@ function HubsGrid() {
 
 export function HomePage() {
   return (
-    <PageLayout>
+    <>
       <Hero />
       <AktuellesBanner />
       <TopTiles />
@@ -420,6 +419,6 @@ export function HomePage() {
           nebeneinander sind im Kanon ausgeschlossen. */}
       <Stadtfenster bild="petunien-strasse-9057" />
       <HubsGrid />
-    </PageLayout>
+    </>
   );
 }

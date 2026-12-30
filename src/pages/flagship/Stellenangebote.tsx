@@ -15,7 +15,6 @@ import {
   CalendarDots,
   Users,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
 import { PersonalizedBadge } from "@/components/PersonalizedBadge";
@@ -59,7 +58,7 @@ export function Stellenangebote() {
   }, [bereich, umfang, query, familyOnly]);
 
   return (
-    <PageLayout>
+    <>
       <PageHeader
         title={route.title}
         intro={route.intro}
@@ -424,6 +423,6 @@ export function Stellenangebote() {
           </a>
         </div>
       </section>
-    </PageLayout>
+    </>
   );
 }

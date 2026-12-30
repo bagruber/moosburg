@@ -13,7 +13,6 @@ import {
   Clock,
   CheckCircle,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { BeispielAblauf, FeldFehler, type AblaufSchritt } from "@/components/BeispielAblauf";
 import { findRoute } from "@/routes";
@@ -541,7 +540,7 @@ export function TerminBuchen() {
   ];
 
   return (
-    <PageLayout>
+    <>
       <PageHeader
         title={route.title}
         intro={route.intro}
@@ -574,6 +573,6 @@ export function TerminBuchen() {
           setCatId(null); setServiceId(null); setSlot(null); setConsent(false); setFehler({});
         }}
       />
-    </PageLayout>
+    </>
   );
 }

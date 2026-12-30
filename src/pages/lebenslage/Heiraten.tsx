@@ -11,7 +11,6 @@ import {
   Confetti,
   FileText,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHeader } from "@/components/SectionHeader";
 import { SpotlightSection } from "@/components/SpotlightSection";
@@ -97,7 +96,7 @@ export function Heiraten() {
   const zusatz = [...situationen].flatMap((id) => ZUSATZ_UNTERLAGEN[id]);
 
   return (
-    <PageLayout>
+    <>
       <PageHeader
         eyebrow="Lebenslage"
         title="Heiraten"
@@ -252,6 +251,6 @@ export function Heiraten() {
           </div>
         </div>
       </section>
-    </PageLayout>
+    </>
   );
 }

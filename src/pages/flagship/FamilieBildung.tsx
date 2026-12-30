@@ -16,7 +16,6 @@ import {
   UserCheck,
   Clock,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Reveal } from "@/components/Reveal";
@@ -124,7 +123,7 @@ export function FamilieBildung() {
   const personalized = profile.hasChildren && profile.childAges.length > 0;
 
   return (
-    <PageLayout>
+    <>
       <PageHeader
         variant="band"
         sketch="sketches/buechereiA.svg"
@@ -503,6 +502,6 @@ export function FamilieBildung() {
           </Reveal>
         </div>
       </section>
-    </PageLayout>
+    </>
   );
 }

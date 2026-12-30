@@ -1,7 +1,7 @@
 /**
  * Erzeugt sitemap.xml und robots.txt nach dem Vite-Build direkt in dist/.
  *
- * Quelle der Wahrheit ist die Routentabelle in src/App.tsx — nicht routes.ts,
+ * Quelle der Wahrheit ist die Tabelle `seiten` in src/App.tsx — nicht routes.ts,
  * die dieselben Slugs mehrfach führt (Kacheln, Such-Chips). So kann die Sitemap
  * nicht von den tatsächlich erreichbaren Seiten abweichen.
  *
@@ -32,11 +32,11 @@ const EXCLUDE = new Set([
   "/mein-moosburg/familie/schulen", // rendert dieselbe Seite wie /mein-moosburg/familie
 ]);
 
-/** Von `/:hub` bedient, taucht deshalb nicht als expliziter Pfad auf. */
+/** Die vier Bereiche erzeugt App.tsx aus `hubs`, sie stehen nicht in der Tabelle. */
 const HUBS = ["/rathaus", "/mein-moosburg", "/zu-besuch", "/mitgestalten"];
 
 /**
- * Dasselbe für die Partnerstädte: Sie hängen an `/thema/partnerstaedte/:slug`
+ * Dasselbe für die Partnerstädte: Sie hängen an `thema/partnerstaedte/:slug`
  * und fallen damit durch die Schleife unten, sind aber vier echte Seiten.
  * Die Slugs stehen in `src/data/partnerstaedte.ts`.
  */
@@ -46,26 +46,24 @@ const PARTNERSTAEDTE = ["bry-sur-marne", "rochester", "moosburg-kaernten", "sawb
 
 const app = readFileSync(resolve(root, "src/App.tsx"), "utf8");
 
-// Element-Name -> Quelldatei, für lastmod
-const imports = new Map();
-for (const m of app.matchAll(/import\s*\{?\s*(\w+)\s*\}?\s*from\s*"([^"]+)"/g)) {
-  if (m[2].startsWith("@/pages")) imports.set(m[1], m[2].replace("@/", "src/"));
-}
+// Je Zeile der Tabelle: Adresse und Quelldatei, die für lastmod gebraucht wird.
+const zeilen = [...app.matchAll(/^\s*"?([\w/:-]+)"?:\s*lade\(\(\)\s*=>\s*import\("@\/([^"]+)"\)/gm)];
+// Eine umgebrochene Zeile träfe das Muster nicht mehr, und die Seite fehlte
+// still in der Sitemap und damit im Rauchtest.
+const aufrufe = app.match(/lade\(\(\)/g)?.length ?? 0;
+if (zeilen.length !== aufrufe) throw new Error(`src/App.tsx: ${aufrufe} Seiten in der Tabelle, aber nur ${zeilen.length} gelesen`);
 
-const routes = [];
-for (const m of app.matchAll(/<Route\s+path="([^"]+)"\s+element=\{<(\w+)/g)) {
-  const [, path, element] = m;
-  if (path.includes("*") || path.includes(":")) continue;
-  if (EXCLUDE.has(path)) continue;
-  routes.push({ path, element });
+const routes = [{ path: "/", quelle: "src/pages/HomePage" }];
+for (const [, slug, modul] of zeilen) {
+  const path = `/${slug}`;
+  if (path.includes(":") || EXCLUDE.has(path)) continue;
+  routes.push({ path, quelle: `src/${modul}` });
 }
-for (const path of HUBS) routes.push({ path, element: "HubPage" });
-for (const path of PARTNERSTAEDTE) routes.push({ path, element: "Partnerstadt" });
+for (const path of HUBS) routes.push({ path, quelle: "src/pages/HubPage" });
+for (const path of PARTNERSTAEDTE) routes.push({ path, quelle: "src/pages/thema/Partnerstadt" });
 
 const lastmodCache = new Map();
-function lastmod(element) {
-  const rel = imports.get(element);
-  if (!rel) return null;
+function lastmod(rel) {
   if (lastmodCache.has(rel)) return lastmodCache.get(rel);
   let date = null;
   for (const ext of [".tsx", ".ts", ""]) {
@@ -94,9 +92,9 @@ routes.sort((a, b) => {
 });
 
 const urls = routes
-  .map(({ path, element }) => {
+  .map(({ path, quelle }) => {
     const loc = `${SITE_URL}${path === "/" ? "/" : path}`;
-    const mod = lastmod(element);
+    const mod = lastmod(quelle);
     return [
       "  <url>",
       `    <loc>${loc}</loc>`,
@@ -123,7 +121,7 @@ writeFileSync(
   "utf8",
 );
 
-const withMod = routes.filter((r) => lastmod(r.element)).length;
+const withMod = routes.filter((r) => lastmod(r.quelle)).length;
 console.log(
   `sitemap.xml: ${routes.length} URLs (${withMod} mit lastmod) · robots.txt: ${
     ALLOW_INDEXING ? "Indexierung erlaubt" : "Indexierung gesperrt"

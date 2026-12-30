@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHeader } from "@/components/SectionHeader";
 import { SpotlightSection } from "@/components/SpotlightSection";
@@ -130,7 +129,7 @@ export function Johannisturm() {
   };
 
   return (
-    <PageLayout>
+    <>
       <PageHeader
         eyebrow="Themenseite"
         title="Der Johannisturm"
@@ -331,7 +330,7 @@ export function Johannisturm() {
           </p>
         </div>
       </section>
-    </PageLayout>
+    </>
   );
 }
 

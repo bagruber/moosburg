@@ -5,7 +5,6 @@ import {
   CaretRight,
   Question,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { SpotlightSection } from "@/components/SpotlightSection";
 import { Reveal } from "@/components/Reveal";
@@ -41,7 +40,7 @@ export function BauenWohnen() {
   const liste = intent === "alle" ? RESSOURCEN : RESSOURCEN.filter((r) => r.tags.includes(intent));
 
   return (
-    <PageLayout>
+    <>
       <PageHeader
         eyebrow="Lebenslage"
         title="Bauen & Wohnen"
@@ -134,7 +133,7 @@ export function BauenWohnen() {
           </div>
         </div>
       </section>
-    </PageLayout>
+    </>
   );
 }
 

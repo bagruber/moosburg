@@ -1,14 +1,31 @@
-import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { Suspense, useEffect, useRef } from "react";
+import { Outlet, useLocation } from "react-router-dom";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { TabLeiste } from "./TabLeiste";
 import { FehlerGrenze } from "./FehlerGrenze";
+import { RoseLoader } from "./RoseLoader";
 
-export function PageLayout({ children }: { children: React.ReactNode }) {
+/**
+ * Rahmen aller Seiten, als Layout-Route: Kopf, Fuß und Tab-Leiste bleiben beim
+ * Seitenwechsel stehen, getauscht wird nur der Inhalt im <Outlet />.
+ */
+export function PageLayout() {
   const { pathname } = useLocation();
+  const inhalt = useRef<HTMLElement>(null);
+  const ersterAufbau = useRef(true);
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
+    // Nach einem Seitenwechsel gehört der Fokus an den Anfang des neuen
+    // Inhalts. Sonst steht er weiter auf dem Link im alten Kopf, und ein
+    // Screenreader liest von dort weiter (WCAG 2.4.3). Beim ersten Aufbau
+    // bleibt er, wo der Browser ihn hinsetzt.
+    if (ersterAufbau.current) {
+      ersterAufbau.current = false;
+      return;
+    }
+    inhalt.current?.focus({ preventScroll: true });
   }, [pathname]);
 
   return (
@@ -21,8 +38,15 @@ export function PageLayout({ children }: { children: React.ReactNode }) {
         Zum Inhalt springen
       </a>
       <Header />
-      <main id="inhalt" tabIndex={-1} className="flex-1 focus:outline-none">
-        <FehlerGrenze pfad={pathname}>{children}</FehlerGrenze>
+      <main ref={inhalt} id="inhalt" tabIndex={-1} className="flex-1 focus:outline-none">
+        <FehlerGrenze pfad={pathname}>
+          {/* Jede Seite ist ein eigenes Stück Code und kommt erst beim Aufruf.
+              Die Rose steht nur beim ersten Laden: Einen Wechsel führt der
+              Router als Transition aus, bis dahin bleibt die alte Seite stehen. */}
+          <Suspense fallback={<RoseLoader className="min-h-[60vh]" />}>
+            <Outlet />
+          </Suspense>
+        </FehlerGrenze>
       </main>
       <Footer />
       {/* Platz unter dem Fuss, damit die Leiste nichts verdeckt. */}

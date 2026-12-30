@@ -18,7 +18,6 @@ import {
   Users,
   Train,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { HeuteBanner } from "@/components/HeuteBanner";
 import { NavTab, type NavItem } from "@/components/SectionNav";
@@ -132,7 +131,7 @@ export function Mobilitaet() {
     });
 
   return (
-    <PageLayout>
+    <>
       <PageHeader
         title={route.title}
         intro={route.intro}
@@ -381,7 +380,7 @@ export function Mobilitaet() {
           </aside>
         </div>
       </article>
-    </PageLayout>
+    </>
   );
 }
 

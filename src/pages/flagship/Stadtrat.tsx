@@ -3,7 +3,6 @@ import {
   ArrowRight,
   Phone,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { findRoute } from "@/routes";
 import { parteien, stichwahl } from "@/data/wahlen";
@@ -34,7 +33,7 @@ export function Stadtrat() {
   const total = fractions.reduce((a, f) => a + f.seats, 0);
 
   return (
-    <PageLayout>
+    <>
       <PageHeader
         title={route.title}
         intro={route.intro}
@@ -204,6 +203,6 @@ export function Stadtrat() {
           ))}
         </div>
       </section>
-    </PageLayout>
+    </>
   );
 }

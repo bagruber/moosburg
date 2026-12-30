@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Bed, ForkKnife, MapPin, ArrowRight, CaretRight } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Reveal } from "@/components/Reveal";
@@ -23,7 +22,7 @@ export function EssenUebernachten() {
   const [tab, setTab] = useState<"uebernachten" | "essen">("uebernachten");
 
   return (
-    <PageLayout>
+    <>
       <PageHeader
         title={route.title}
         intro={route.intro}
@@ -126,7 +125,7 @@ export function EssenUebernachten() {
           </div>
         </div>
       </section>
-    </PageLayout>
+    </>
   );
 }
 

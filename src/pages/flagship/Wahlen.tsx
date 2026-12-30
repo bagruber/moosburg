@@ -7,7 +7,6 @@ import {
   MapPin,
   Envelope,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Reveal } from "@/components/Reveal";
@@ -33,7 +32,7 @@ export function Wahlen() {
   const maxStimmen = Math.max(...parteien.map((p) => p.stimmen));
 
   return (
-    <PageLayout>
+    <>
       <PageHeader
         title={route.title}
         intro={route.intro}
@@ -173,7 +172,7 @@ export function Wahlen() {
           </div>
         </div>
       </section>
-    </PageLayout>
+    </>
   );
 }
 

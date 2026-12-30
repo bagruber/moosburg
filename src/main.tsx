@@ -14,8 +14,8 @@ createRoot(document.getElementById("root")!).render(
       <AppStateProvider>
         <Zaehlung />
         <App />
-        {/* Ausserhalb von PageLayout, damit das Zuklappen einen Seitenwechsel
-            ueberlebt — PageLayout wird je Seite neu gerendert. */}
+        {/* Außerhalb der Seiten: Der Hinweis soll auch stehen, wenn eine Seite
+            beim Aufbau scheitert. */}
         <KonzeptHinweis />
       </AppStateProvider>
     </BrowserRouter>

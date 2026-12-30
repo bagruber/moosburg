@@ -5,7 +5,6 @@ import {
   Calculator,
   Info,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHeader } from "@/components/SectionHeader";
 import { SpotlightSection } from "@/components/SpotlightSection";
@@ -31,7 +30,7 @@ const proKopf = verwaltungshaushalt / einwohner;
 
 export function Stadtfinanzen() {
   return (
-    <PageLayout>
+    <>
       <PageHeader
         title={route.title}
         intro={route.intro}
@@ -142,7 +141,7 @@ export function Stadtfinanzen() {
           </div>
         </div>
       </SpotlightSection>
-    </PageLayout>
+    </>
   );
 }
 

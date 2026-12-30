@@ -10,7 +10,6 @@ import {
   ArrowRight,
   CaretRight,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
 import { PersonalizedBadge } from "@/components/PersonalizedBadge";
@@ -84,7 +83,7 @@ export function Umziehen() {
   const progress = Math.round((done / scenario.schritte.length) * 100);
 
   return (
-    <PageLayout>
+    <>
       <PageHeader
         eyebrow="Lebenslage"
         title="Umziehen"
@@ -195,6 +194,6 @@ export function Umziehen() {
           </aside>
         </div>
       </section>
-    </PageLayout>
+    </>
   );
 }

@@ -19,7 +19,6 @@ import {
   Leaf,
   Confetti,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHeader } from "@/components/SectionHeader";
 import { SpotlightSection } from "@/components/SpotlightSection";
@@ -254,7 +253,7 @@ export function DieseWoche() {
   );
 
   return (
-    <PageLayout>
+    <>
       <PageHeader
         title={route.title}
         intro={route.intro}
@@ -495,7 +494,7 @@ export function DieseWoche() {
           })}
         </ul>
       </article>
-    </PageLayout>
+    </>
   );
 }
 

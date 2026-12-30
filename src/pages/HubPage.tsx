@@ -1,8 +1,6 @@
-import { useEffect } from "react";
-import { useParams, Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { ArrowRight } from "@phosphor-icons/react";
 import { hubs, routesForHub, type Hub } from "@/routes";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { Klecks } from "@/components/Klecks";
 import type { Themenfarbe } from "@/lib/farbregister";
@@ -47,27 +45,8 @@ const hubFeatured: Record<Hub, string[]> = {
 /** Notrufnummern gehören nicht in eine Häufigkeits-Rangfolge, sondern immer sichtbar nach oben. */
 const URGENT_SLUG = "rathaus/notfall";
 
-export function HubPage() {
-  const { hub: hubParam } = useParams();
-  const hub = hubParam as Hub;
+export function HubPage({ hub }: { hub: Hub }) {
   const meta = hubs[hub];
-
-  useEffect(() => {
-    if (!meta) window.zaehl?.melde?.("nf");
-  }, [meta, hub]);
-
-  if (!meta) {
-    return (
-      <PageLayout>
-        <PageHeader
-          title="Bereich nicht gefunden"
-          intro="Der gewünschte Bereich existiert nicht."
-          crumbs={[{ label: "Fehler" }]}
-          sketch="sketches/muensterB.svg"
-        />
-      </PageLayout>
-    );
-  }
 
   const items = routesForHub(hub);
   const cfg = hubHeaderConfig[hub];
@@ -80,7 +59,7 @@ export function HubPage() {
   const rest = items.filter((r) => r !== urgent && !featured.includes(r));
 
   return (
-    <PageLayout>
+    <>
       <PageHeader
         eyebrow={meta.tagline}
         title={meta.title}
@@ -166,6 +145,6 @@ export function HubPage() {
           </ul>
         )}
       </section>
-    </PageLayout>
+    </>
   );
 }

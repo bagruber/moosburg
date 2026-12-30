@@ -23,7 +23,6 @@ import {
   MapPin,
   Lock,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
 import { PersonalizedBadge } from "@/components/PersonalizedBadge";
@@ -219,7 +218,7 @@ export function NeuInMoosburg() {
   const hiddenProfileSteps = STEPS.filter((s) => s.tier === "profile" && !s.appliesIf?.(profile, district));
 
   return (
-    <PageLayout>
+    <>
       <PageHeader
         eyebrow="Lebenslage"
         title="Neu in Moosburg"
@@ -380,7 +379,7 @@ export function NeuInMoosburg() {
           })}
         </div>
       </section>
-    </PageLayout>
+    </>
   );
 }
 

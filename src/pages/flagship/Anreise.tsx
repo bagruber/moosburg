@@ -9,7 +9,6 @@ import {
   ArrowRight,
   CarProfile,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Reveal } from "@/components/Reveal";
@@ -83,7 +82,7 @@ export function Anreise() {
   const aktiv = INHALT[modus];
 
   return (
-    <PageLayout>
+    <>
       <PageHeader
         title={route.title}
         intro={route.intro}
@@ -188,6 +187,6 @@ export function Anreise() {
           </p>
         </div>
       </section>
-    </PageLayout>
+    </>
   );
 }

@@ -382,7 +382,7 @@ Notrufnummern laufen **nicht** in dieser Rangfolge mit, sondern stehen als eigen
 darüber (`URGENT_SLUG`). Eine Kachelmatrix, in der „Notdienste" so schwer wiegt wie
 „Stellenangebote", ist keine Übersicht, sondern eine Aufzählung.
 
-Dasselbe Kartenmuster trägt die Fehlerseite (`StubPage`): eine Sackgasse braucht Ausgänge,
+Dasselbe Kartenmuster trägt die Fehlerseite (`NichtGefunden`): eine Sackgasse braucht Ausgänge,
 nicht nur einen Rückweg.
 
 ### Tailwind: Grid-Tracklisten mit Unterstrich

@@ -58,7 +58,6 @@ export type Route = {
   title: string;             // Page title (H1)
   intro: string;             // 1-2 sentences — real where possible
   icon: Icon;
-  flagship?: boolean;        // true → custom template; false/undefined → StubPage
 };
 
 export const hubs: Record<Hub, { title: string; tagline: string; intro: string; icon: Icon }> = {
@@ -101,7 +100,6 @@ export const routes: Route[] = [
     intro:
       "Viele Anliegen im Rathaus sind nur mit Termin möglich. Das spart Wartezeit und sichert Ihnen einen festen Zeitslot. Buchen Sie direkt online.",
     icon: CalendarPlus,
-    flagship: true,
   },
   {
     slug: "rathaus/online-dienste",
@@ -110,7 +108,6 @@ export const routes: Route[] = [
     intro:
       "Alle digitalen Dienstleistungen der Stadt Moosburg und des Freistaats Bayern in einer durchsuchbaren Liste. Von A wie Abfall bis Z wie Zweitwohnsitz.",
     icon: FileText,
-    flagship: true,
   },
   {
     slug: "rathaus/bauantrag",
@@ -169,7 +166,6 @@ export const routes: Route[] = [
     intro:
       "Was steht an, was ist neu, was sollte man wissen? Der wöchentliche Einstieg ins Stadtleben: Events, Neuigkeiten, Saison-Tipps und Live-Daten aus Moosburg.",
     icon: CalendarBlank,
-    flagship: true,
   },
   {
     slug: "mein-moosburg/stadtplan",
@@ -178,7 +174,6 @@ export const routes: Route[] = [
     intro:
       "Die interaktive Karte von Moosburg. Sehenswürdigkeiten, Spielplätze, Lokale, Apotheken, Haltestellen, Ladesäulen und Baustellen lassen sich als Ebenen frei kombinieren.",
     icon: MapTrifold,
-    flagship: true,
   },
   {
     slug: "mein-moosburg/veranstaltungen",
@@ -187,7 +182,6 @@ export const routes: Route[] = [
     intro:
       "Vom Frühlingsfest bis zur Lesung in der Stadtbibliothek. Der zentrale Kalender bündelt alle Termine aus Stadt, Vereinen und Kultur.",
     icon: CalendarDots,
-    flagship: true,
   },
   {
     slug: "mein-moosburg/einkaufen",
@@ -320,7 +314,6 @@ export const routes: Route[] = [
     intro:
       "Der Moosburger Stadtrat besteht aus 24 ehrenamtlich tätigen Mitgliedern, die die Geschicke der Stadt gestalten. Sitzungen sind öffentlich und werden protokolliert.",
     icon: Scales,
-    flagship: true,
   },
   {
     slug: "mitgestalten/beteiligung",
@@ -337,7 +330,6 @@ export const routes: Route[] = [
     intro:
       "Schlagloch, defekte Straßenlaterne, überfüllter Mülleimer? Melden Sie Probleme im öffentlichen Raum, direkt mit Foto und Standort. Wir kümmern uns.",
     icon: MapPinLine,
-    flagship: true,
   },
   {
     slug: "mitgestalten/stadtentwicklung",

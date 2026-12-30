@@ -10,7 +10,6 @@ import {
   Check,
   ChartBar,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHeader } from "@/components/SectionHeader";
 import { SpotlightSection } from "@/components/SpotlightSection";
@@ -75,7 +74,7 @@ const UMFRAGEN: { id: string; titel: string; jahr: number; n: number; blurb: str
 
 export function Beteiligung() {
   return (
-    <PageLayout>
+    <>
       <PageHeader
         title={route.title}
         intro={route.intro}
@@ -225,7 +224,7 @@ export function Beteiligung() {
           </div>
         </div>
       </section>
-    </PageLayout>
+    </>
   );
 }
 

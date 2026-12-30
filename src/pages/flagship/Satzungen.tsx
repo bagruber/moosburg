@@ -10,7 +10,6 @@ import {
   Calendar,
   ArrowsClockwise,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { findRoute } from "@/routes";
 import {
@@ -59,7 +58,7 @@ export function Satzungen() {
   const rueckfragenPerson = findAnsprechpartner(RUECKFRAGEN_PERSON_ID);
 
   return (
-    <PageLayout>
+    <>
       <PageHeader
         title={route.title}
         intro={route.intro}
@@ -316,6 +315,6 @@ export function Satzungen() {
           </aside>
         </div>
       </article>
-    </PageLayout>
+    </>
   );
 }

@@ -6,7 +6,6 @@ import {
   Info,
   CaretDown,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { Beispiel } from "@/components/Beispiel";
 import { BeispielAblauf, FeldFehler, type AblaufSchritt } from "@/components/BeispielAblauf";
@@ -324,7 +323,7 @@ export function MaengelMelden() {
   ];
 
   return (
-    <PageLayout>
+    <>
       <PageHeader
         title={route.title}
         intro="Ist Ihnen ein Problem im Stadtgebiet aufgefallen? Hier sehen Sie, wie eine Meldung an die Stadt ablaufen könnte. Der Ablauf ist ein Beispiel und sendet nichts. Bei Gefahr rufen Sie 110 oder 112."
@@ -388,6 +387,6 @@ export function MaengelMelden() {
           ))}
         </div>
       </section>
-    </PageLayout>
+    </>
   );
 }

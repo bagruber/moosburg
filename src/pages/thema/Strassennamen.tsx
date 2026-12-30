@@ -9,7 +9,6 @@ import {
   Stamp,
   Lightbulb,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHeader } from "@/components/SectionHeader";
 import { SpotlightSection } from "@/components/SpotlightSection";
@@ -73,7 +72,7 @@ export function Strassennamen() {
     .map((t) => ({ id: t.id, label: t.label }));
 
   return (
-    <PageLayout>
+    <>
       <PageHeader
         eyebrow="Themenseite"
         title="Straßennamen & Stadtviertel"
@@ -248,6 +247,6 @@ export function Strassennamen() {
           </Link>
         </div>
       </SpotlightSection>
-    </PageLayout>
+    </>
   );
 }

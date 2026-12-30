@@ -9,7 +9,6 @@ import {
   CaretRight,
   ArrowLeft,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHeader } from "@/components/SectionHeader";
 import { SpotlightSection } from "@/components/SpotlightSection";
@@ -53,7 +52,7 @@ export function FairTrade() {
   const partner = firmen.filter((f) => f.fair_trade);
 
   return (
-    <PageLayout>
+    <>
       <PageHeader
         eyebrow="Themenseite"
         title="Fair-Trade-Stadt Moosburg"
@@ -229,7 +228,7 @@ export function FairTrade() {
           </aside>
         </div>
       </article>
-    </PageLayout>
+    </>
   );
 }
 

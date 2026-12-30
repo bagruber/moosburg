@@ -1,5 +1,4 @@
 import { Link, useSearchParams } from "react-router-dom";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Reveal } from "@/components/Reveal";
@@ -36,7 +35,7 @@ export function Partnerstaedte() {
   const gueltig = tag && /^\d{4}-\d{2}-\d{2}$/.test(tag) ? tag : null;
 
   return (
-    <PageLayout>
+    <>
       <PageHeader
         eyebrow="Themenseite"
         title="Partnerstädte"
@@ -234,6 +233,6 @@ export function Partnerstaedte() {
           Commons, CC BY-SA 3.0. Turm nach dem Modell der Stadtkirche St. Johannes.
         </p>
       </section>
-    </PageLayout>
+    </>
   );
 }

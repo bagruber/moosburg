@@ -8,7 +8,6 @@ import {
   Pencil,
   CalendarDots,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { findRoute } from "@/routes";
 import {
@@ -268,7 +267,7 @@ export function OnlineDienste() {
   const grouped = groupByLetter(filtered);
 
   return (
-    <PageLayout>
+    <>
       <PageHeader
         title={route.title}
         intro="Über 130 Verwaltungsleistungen, von Anmeldung bis Wohngeld. Klicken Sie eine Leistung an, um den Antrag, das Online-Formular oder den richtigen Weg zu sehen."
@@ -423,6 +422,6 @@ export function OnlineDienste() {
           </div>
         ))}
       </section>
-    </PageLayout>
+    </>
   );
 }

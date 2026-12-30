@@ -4,7 +4,6 @@ import {
   ArrowSquareOut,
   CaretRight,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHeader } from "@/components/SectionHeader";
 import { SpotlightSection } from "@/components/SpotlightSection";
@@ -93,7 +92,7 @@ const ERINNERUNG: ErinnerungsLink[] = [
 
 export function Geschichte() {
   return (
-    <PageLayout>
+    <>
       <PageHeader
         title={route.title}
         intro={route.intro}
@@ -217,6 +216,6 @@ export function Geschichte() {
           </Link>
         </div>
       </section>
-    </PageLayout>
+    </>
   );
 }

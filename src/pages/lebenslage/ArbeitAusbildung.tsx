@@ -9,7 +9,6 @@ import {
   ArrowSquareOut,
   CaretRight,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Reveal } from "@/components/Reveal";
@@ -72,7 +71,7 @@ export function ArbeitAusbildung() {
   const audience = AUDIENCES.find((a) => a.id === active)!;
 
   return (
-    <PageLayout>
+    <>
       <PageHeader
         eyebrow="Lebenslage"
         title="Arbeit & Ausbildung"
@@ -163,7 +162,7 @@ export function ArbeitAusbildung() {
           </div>
         </div>
       </section>
-    </PageLayout>
+    </>
   );
 }
 

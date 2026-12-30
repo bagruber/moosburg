@@ -13,7 +13,6 @@ import {
   Phone,
   CaretRight,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { SectionHeader } from "@/components/SectionHeader";
 import { SpotlightSection } from "@/components/SpotlightSection";
@@ -127,7 +126,7 @@ export function FamilieKind() {
   const stage = STAGES.find((s) => s.id === active)!;
 
   return (
-    <PageLayout>
+    <>
       <PageHeader
         eyebrow="Lebenslage"
         title="Familie & Kind"
@@ -258,7 +257,7 @@ export function FamilieKind() {
           <RelatedLink to="/lebenslage/heiraten" label="Heiraten" />
         </div>
       </section>
-    </PageLayout>
+    </>
   );
 }
 

@@ -7,7 +7,6 @@ import {
   MapPin,
   CaretUp,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { findRoute } from "@/routes";
 import {
@@ -112,7 +111,7 @@ export function StadtKarte() {
   const activeTotal = active.size + activeFl.size;
 
   return (
-    <PageLayout>
+    <>
       <PageHeader
         title={route.title}
         intro={route.intro}
@@ -295,7 +294,7 @@ export function StadtKarte() {
           </aside>
         </div>
       </article>
-    </PageLayout>
+    </>
   );
 }
 

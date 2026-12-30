@@ -32,7 +32,6 @@ import {
   X,
   CarProfile,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
 import { RoseLoader } from "@/components/RoseLoader";
@@ -781,7 +780,7 @@ export function KontoPage() {
   }, [stage, pendingEmail, signIn]);
 
   return (
-    <PageLayout>
+    <>
       {/* Das Konto ist kein Gegenstand der Stadt, sondern eine Funktion.
           Eine Themenfarbe würde hier etwas behaupten, was nicht stimmt. */}
       <PageHeader
@@ -807,6 +806,6 @@ export function KontoPage() {
       {stage === "signed-in" && (
         <SignedIn onSignOut={() => { signOut(); setStage("signed-out"); setPendingEmail(""); }} />
       )}
-    </PageLayout>
+    </>
   );
 }

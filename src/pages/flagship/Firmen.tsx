@@ -8,7 +8,6 @@ import {
   ArrowsClockwise,
   CaretDown,
 } from "@phosphor-icons/react";
-import { PageLayout } from "@/components/PageLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { findRoute } from "@/routes";
 import { firmen, firmenKategorien, type Firma } from "@/data/firmen";
@@ -95,7 +94,7 @@ export function Firmen() {
   const showMore = showAllKats || forceExpand;
 
   return (
-    <PageLayout>
+    <>
       <PageHeader
         title={route.title}
         intro={route.intro}
@@ -252,7 +251,7 @@ export function Firmen() {
           </div>
         )}
       </article>
-    </PageLayout>
+    </>
   );
 }
 

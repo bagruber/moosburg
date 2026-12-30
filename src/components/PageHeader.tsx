@@ -6,6 +6,7 @@ import { BILDER, bildQuellen } from "@/data/bilder";
 import { GoldRahmen, seedAus } from "./GoldRahmen";
 import { Bildunterschrift } from "./Bildunterschrift";
 import { cn } from "@/lib/cn";
+import { useSeitentitel } from "@/lib/seitentitel";
 
 /**
  * Seitenkopf in vier Formen.
@@ -68,6 +69,8 @@ export function PageHeader({
   farbe?: Themenfarbe;
   variant?: "cream" | "band" | "foto-daneben" | "foto-band";
 }) {
+  useSeitentitel(title);
+
   /* Heller Grund: Creme-Kopf und C1, wo das Foto daneben steht. Dunkel sind
      nur die Bänder — bei C2 liegt der Titel im Band. */
   const hell = variant === "cream" || variant === "foto-daneben";
