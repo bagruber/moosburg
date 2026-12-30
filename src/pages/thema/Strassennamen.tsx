@@ -78,7 +78,6 @@ export function Strassennamen() {
         title="Straßennamen & Stadtviertel"
         intro="Über 230 Straßen, Gassen und Plätze tragen in Moosburg einen Namen, und fast jeder erzählt etwas davon. Wie eine Straße zu ihrem Namen kommt und warum ganze Viertel einem Thema folgen."
         crumbs={[{ label: "Themen" }, { label: "Straßennamen" }]}
-        image="images/plan.jpg"
         script="woher die Namen kommen"
       />
 

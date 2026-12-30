@@ -57,7 +57,6 @@ export function FairTrade() {
         title="Fair-Trade-Stadt Moosburg"
         intro="Seit Mai 2019 ist Moosburg offiziell Fairtrade-Stadt, gemeinsam mit Geschäften, Gastronomie, Schulen, Vereinen und Kirchen, die fair gehandelte Produkte sichtbar machen."
         crumbs={[{ label: "Themen" }, { label: "Fair-Trade-Stadt" }]}
-        image="images/altstadt.jpg"
         script="bewusst genießen"
       />
 
