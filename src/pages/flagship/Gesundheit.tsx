@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import type { Icon } from "@phosphor-icons/react";
 import {
@@ -11,13 +12,14 @@ import {
   Tooth,
   ArrowRight,
   ArrowSquareOut,
-  CaretRight,
   Phone,
   BabyCarriage,
   HandPalm,
   HouseLine,
 } from "@phosphor-icons/react";
 import { PageHeader } from "@/components/PageHeader";
+import { FirmenAbschnitt } from "@/components/FirmenAbschnitt";
+import { LinkListe } from "@/components/LinkListe";
 import { SectionHeader } from "@/components/SectionHeader";
 import { SpotlightSection } from "@/components/SpotlightSection";
 import { Reveal } from "@/components/Reveal";
@@ -25,7 +27,7 @@ import { HeuteBanner } from "@/components/HeuteBanner";
 import { TipCard } from "@/components/TipCard";
 import { findRoute } from "@/routes";
 import { firmen, type Firma } from "@/data/firmen";
-import { FirmaCard, MoosburgCardBadge, MomaBadge, FairTradeBadge } from "@/components/FirmaCard";
+import { FirmenLegende } from "@/components/FirmaCard";
 import { useAppState } from "@/state/AppState";
 import { NavTab, type NavItem } from "@/components/SectionNav";
 
@@ -48,7 +50,7 @@ type Section = {
   label: string;
   icon: Icon;
   accent: string;
-  lead: string;
+  lead: ReactNode;
   match: (f: Firma) => boolean;
 };
 
@@ -66,7 +68,7 @@ const SECTIONS: Section[] = [
     label: "Ärztinnen & Ärzte",
     icon: Stethoscope,
     accent: "rb-6",
-    lead: "Allgemein- und Fach­ärzt­innen vor Ort. Für den ärztlichen Bereit­schafts­dienst außerhalb der Sprech­zeiten gilt die <strong>116 117</strong>.",
+    lead: <>Allgemein- und Fach­ärzt­innen vor Ort. Für den ärztlichen Bereit­schafts­dienst außerhalb der Sprech­zeiten gilt die <strong>116 117</strong>.</>,
     match: (f) => !isDental(f) && inAny(f, ["Arzt", "Allgemeinarzt", "Facharzt"]),
   },
   {
@@ -171,18 +173,7 @@ export function Gesundheit() {
         <div className="grid gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <div className="space-y-16">
             {/* Legend at the top */}
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-ink-muted">
-              <span className="font-display">Legende:</span>
-              <span className="inline-flex items-center gap-1.5">
-                <MomaBadge /> <span>Moosburg Marketing eG</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <MoosburgCardBadge /> <span>Moosburg-Card</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <FairTradeBadge /> <span>Fair-Trade-Partner</span>
-              </span>
-            </div>
+            <FirmenLegende fairTrade />
 
             {/* Profile-driven hints */}
             {profile.hasChildren && (
@@ -206,65 +197,22 @@ export function Gesundheit() {
               />
             )}
 
-            {SECTIONS.map((s) => {
-              const matches = firmen.filter(s.match);
-              matches.sort((a, b) =>
-                Number(b.moma_mitglied) - Number(a.moma_mitglied) || a.name.localeCompare(b.name),
-              );
-              return (
-                <Reveal key={s.id}>
-                  <section id={s.id} className="scroll-mt-40">
-                    {/* Ohne Kategoriezeile: sie trug woertlich dasselbe wie
-                        die Ueberschrift darunter. */}
-                    <SectionHeader heading={s.label} />
-                    <p
-                      className="-mt-3 max-w-3xl text-base text-ink-soft"
-                      dangerouslySetInnerHTML={{ __html: s.lead }}
-                    />
-                    {matches.length === 0 ? (
-                      <p className="mt-6 rounded-xl border border-ink-line/40 bg-cream-dark/30 px-4 py-3 text-sm text-ink-muted">
-                        Aktuell kein Eintrag in dieser Kategorie.
-                      </p>
-                    ) : (
-                      <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-                        {matches.map((f) => (
-                          <li key={f.id}>
-                            <FirmaCard firma={f} variant="compact" />
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </section>
-                </Reveal>
-              );
-            })}
+            {SECTIONS.map((s) => (
+              <FirmenAbschnitt key={s.id} id={s.id} titel={s.label} lead={s.lead} firmen={firmen.filter(s.match)} />
+            ))}
           </div>
 
           {/* Sidebar */}
           <aside className="space-y-6">
-            <section className="rounded-xl border border-gold-500/30 bg-gold-100/40 p-5">
-              <div className="eyebrow text-gold-700">Quick-Links</div>
-              <ul className="mt-3 space-y-2 text-sm">
-                <li>
-                  <Link to="/rathaus/notfall" className="group flex items-center justify-between gap-2 text-ink hover:text-red-700">
-                    <span>Notdienste & Notfall­nummern</span>
-                    <CaretRight className="h-3.5 w-3.5 shrink-0" weight="regular" />
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/lebenslage/pflege-alter" className="group flex items-center justify-between gap-2 text-ink hover:text-red-700">
-                    <span>Lebenslage: Pflege & Alter</span>
-                    <CaretRight className="h-3.5 w-3.5 shrink-0" weight="regular" />
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/mein-moosburg/firmen" className="group flex items-center justify-between gap-2 text-ink hover:text-red-700">
-                    <span>Firmen­verzeichnis komplett</span>
-                    <CaretRight className="h-3.5 w-3.5 shrink-0" weight="regular" />
-                  </Link>
-                </li>
-              </ul>
-            </section>
+            <LinkListe
+              titel="Quick-Links"
+              betont
+              links={[
+                { label: "Notdienste & Notfall­nummern", to: "/rathaus/notfall" },
+                { label: "Lebenslage: Pflege & Alter", to: "/lebenslage/pflege-alter" },
+                { label: "Firmen­verzeichnis komplett", to: "/mein-moosburg/firmen" },
+              ]}
+            />
 
             <section className="rounded-xl border border-ink-line/40 bg-white p-4">
               <div className="eyebrow text-ink-muted">Apotheken-Notdienst</div>

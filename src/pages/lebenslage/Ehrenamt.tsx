@@ -2,11 +2,11 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
-  CaretRight,
   IdentificationCard,
   Handshake,
 } from "@phosphor-icons/react";
 import { PageHeader } from "@/components/PageHeader";
+import { RelatedLink } from "@/components/RelatedLink";
 import { SpotlightSection } from "@/components/SpotlightSection";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Reveal } from "@/components/Reveal";
@@ -159,26 +159,11 @@ export function Ehrenamt() {
         </ol>
 
         <div className="mt-10 grid gap-3 sm:grid-cols-3">
-          <RelatedLink to="/lebenslage/vereinsleben" label="Vereinsleben" icon />
-          <RelatedLink to="/mitgestalten/beteiligung" label="Bürgerbeteiligung" icon />
-          <RelatedLink to="/lebenslage/pflege-alter" label="Pflege & Alter" icon />
+          <RelatedLink to="/lebenslage/vereinsleben" label="Vereinsleben" icon={Handshake} />
+          <RelatedLink to="/mitgestalten/beteiligung" label="Bürgerbeteiligung" icon={Handshake} />
+          <RelatedLink to="/lebenslage/pflege-alter" label="Pflege & Alter" icon={Handshake} />
         </div>
       </section>
     </>
-  );
-}
-
-function RelatedLink({ to, label, icon }: { to: string; label: string; icon?: boolean }) {
-  return (
-    <Link
-      to={to}
-      className="group flex items-center justify-between gap-3 rounded-xl border border-ink-line/70 bg-cream px-5 py-4 transition hover:border-red-500/40"
-    >
-      <span className="flex items-center gap-2">
-        {icon && <Handshake className="h-5 w-5 text-red-700" weight="regular" />}
-        <span className="card-title text-ink">{label}</span>
-      </span>
-      <CaretRight className="h-4 w-4 shrink-0 text-ink-muted transition group-hover:translate-x-0.5 group-hover:text-red-700" weight="regular" />
-    </Link>
   );
 }

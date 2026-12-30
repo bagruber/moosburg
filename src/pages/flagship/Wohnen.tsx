@@ -5,7 +5,6 @@ import {
   Buildings,
   Shield,
   Armchair,
-  CaretRight,
   ArrowRight,
   ArrowSquareOut,
   UserCheck,
@@ -13,9 +12,10 @@ import {
   MapTrifold,
 } from "@phosphor-icons/react";
 import { PageHeader } from "@/components/PageHeader";
+import { LinkListe } from "@/components/LinkListe";
 import { findRoute } from "@/routes";
 import { firmen } from "@/data/firmen";
-import { FirmaCard, MoosburgCardBadge, MomaBadge } from "@/components/FirmaCard";
+import { FirmaCard, FirmenLegende } from "@/components/FirmaCard";
 import { HeuteBanner } from "@/components/HeuteBanner";
 import { NavTab, type NavItem } from "@/components/SectionNav";
 
@@ -123,59 +123,25 @@ export function Wohnen() {
 
           {/* ── Sidebar ─────────────────────────────────────────────── */}
           <aside className="space-y-6">
-            <section className="rounded-xl border border-gold-500/30 bg-gold-100/40 p-5">
-              <div className="eyebrow text-gold-700">Lebenslagen</div>
-              <ul className="mt-3 space-y-2 text-sm">
-                <li>
-                  <Link to="/lebenslage/neu-in-moosburg" className="group flex items-center justify-between gap-2 text-ink hover:text-red-700">
-                    <span>Neu in Moosburg</span>
-                    <CaretRight className="h-3.5 w-3.5 shrink-0" weight="regular" />
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/lebenslage/umziehen" className="group flex items-center justify-between gap-2 text-ink hover:text-red-700">
-                    <span>Umziehen</span>
-                    <CaretRight className="h-3.5 w-3.5 shrink-0" weight="regular" />
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/lebenslage/bauen-wohnen" className="group flex items-center justify-between gap-2 text-ink hover:text-red-700">
-                    <span>Bauen & Wohnen</span>
-                    <CaretRight className="h-3.5 w-3.5 shrink-0" weight="regular" />
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/lebenslage/pflege-alter" className="group flex items-center justify-between gap-2 text-ink hover:text-red-700">
-                    <span>Pflege & Alter</span>
-                    <CaretRight className="h-3.5 w-3.5 shrink-0" weight="regular" />
-                  </Link>
-                </li>
-              </ul>
-            </section>
+            <LinkListe
+              titel="Lebenslagen"
+              betont
+              links={[
+                { label: "Neu in Moosburg", to: "/lebenslage/neu-in-moosburg" },
+                { label: "Umziehen", to: "/lebenslage/umziehen" },
+                { label: "Bauen & Wohnen", to: "/lebenslage/bauen-wohnen" },
+                { label: "Pflege & Alter", to: "/lebenslage/pflege-alter" },
+              ]}
+            />
 
-            <section>
-              <div className="eyebrow text-ink-muted">Stadt­service</div>
-              <ul className="mt-3 space-y-2 text-sm">
-                <li>
-                  <Link to="/rathaus/bauantrag" className="group flex items-center justify-between gap-2 text-ink hover:text-red-700">
-                    <span>Bauantrag & Bau­beratung</span>
-                    <CaretRight className="h-3.5 w-3.5 shrink-0" weight="regular" />
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/rathaus/termin-buchen" className="group flex items-center justify-between gap-2 text-ink hover:text-red-700">
-                    <span>An-/Ummeldung: Termin buchen</span>
-                    <CaretRight className="h-3.5 w-3.5 shrink-0" weight="regular" />
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/mitgestalten/stadtentwicklung" className="group flex items-center justify-between gap-2 text-ink hover:text-red-700">
-                    <span>Stadt­entwicklung & B-Pläne</span>
-                    <CaretRight className="h-3.5 w-3.5 shrink-0" weight="regular" />
-                  </Link>
-                </li>
-              </ul>
-            </section>
+            <LinkListe
+              titel="Stadt­service"
+              links={[
+                { label: "Bauantrag & Bau­beratung", to: "/rathaus/bauantrag" },
+                { label: "An-/Ummeldung: Termin buchen", to: "/rathaus/termin-buchen" },
+                { label: "Stadt­entwicklung & B-Pläne", to: "/mitgestalten/stadtentwicklung" },
+              ]}
+            />
 
             <section className="rounded-xl border border-ink-line/40 bg-cream-dark/30 p-4 text-xs text-ink-soft">
               <p>
@@ -202,15 +168,7 @@ export function Wohnen() {
             </div>
 
             {/* Legende vor der Firmenliste */}
-            <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-ink-muted">
-              <span className="font-display">Legende:</span>
-              <span className="inline-flex items-center gap-1.5">
-                <MomaBadge /> <span>Mitglied der Moosburg Marketing eG</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <MoosburgCardBadge /> <span>akzeptiert die Moosburg-Card</span>
-              </span>
-            </div>
+            <FirmenLegende className="mt-2" />
             <div>
               <h3 className="card-title text-base text-ink">Immobilien­makler, Bauunternehmen & Architekten</h3>
               <ul className="mt-3 grid gap-3 sm:grid-cols-2">

@@ -2,14 +2,13 @@ import { Link } from "react-router-dom";
 import {
   Leaf,
   ArrowRight,
-  ArrowSquareOut,
   Storefront,
   Coffee,
   Buildings,
-  CaretRight,
   ArrowLeft,
 } from "@phosphor-icons/react";
 import { PageHeader } from "@/components/PageHeader";
+import { LinkListe } from "@/components/LinkListe";
 import { SectionHeader } from "@/components/SectionHeader";
 import { SpotlightSection } from "@/components/SpotlightSection";
 import { Reveal } from "@/components/Reveal";
@@ -186,37 +185,15 @@ export function FairTrade() {
               </Link>
             </section>
 
-            <section>
-              <div className="eyebrow text-ink-muted">Weiterführend</div>
-              <ul className="mt-3 space-y-2 text-sm">
-                <li>
-                  <a href="https://www.fairtrade-towns.de" target="_blank" rel="noreferrer"
-                    className="group flex items-center justify-between gap-2 text-ink hover:text-red-700">
-                    <span>Fairtrade-Towns Deutschland</span>
-                    <ArrowSquareOut className="h-3.5 w-3.5 shrink-0" weight="regular" />
-                  </a>
-                </li>
-                <li>
-                  <a href="https://www.fairtrade-deutschland.de" target="_blank" rel="noreferrer"
-                    className="group flex items-center justify-between gap-2 text-ink hover:text-red-700">
-                    <span>Fairtrade Deutschland e.V.</span>
-                    <ArrowSquareOut className="h-3.5 w-3.5 shrink-0" weight="regular" />
-                  </a>
-                </li>
-                <li>
-                  <Link to="/mein-moosburg/umwelt" className="group flex items-center justify-between gap-2 text-ink hover:text-red-700">
-                    <span>Klima & Umwelt in Moosburg</span>
-                    <CaretRight className="h-3.5 w-3.5 shrink-0" weight="regular" />
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/mein-moosburg/einkaufen" className="group flex items-center justify-between gap-2 text-ink hover:text-red-700">
-                    <span>Einkaufen & Märkte</span>
-                    <CaretRight className="h-3.5 w-3.5 shrink-0" weight="regular" />
-                  </Link>
-                </li>
-              </ul>
-            </section>
+            <LinkListe
+              titel="Weiterführend"
+              links={[
+                { label: "Fairtrade-Towns Deutschland", href: "https://www.fairtrade-towns.de" },
+                { label: "Fairtrade Deutschland e.V.", href: "https://www.fairtrade-deutschland.de" },
+                { label: "Klima & Umwelt in Moosburg", to: "/mein-moosburg/umwelt" },
+                { label: "Einkaufen & Märkte", to: "/mein-moosburg/einkaufen" },
+              ]}
+            />
 
             <Link
               to="/mein-moosburg/einkaufen"

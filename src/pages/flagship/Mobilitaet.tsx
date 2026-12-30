@@ -10,7 +10,6 @@ import {
   Car,
   Calendar,
   ArrowSquareOut,
-  CaretRight,
   ArrowRight,
   Warning,
   MapPin as MapPinIcon,
@@ -19,11 +18,12 @@ import {
   Train,
 } from "@phosphor-icons/react";
 import { PageHeader } from "@/components/PageHeader";
+import { LinkListe } from "@/components/LinkListe";
 import { HeuteBanner } from "@/components/HeuteBanner";
 import { NavTab, type NavItem } from "@/components/SectionNav";
 import { findRoute } from "@/routes";
 import { firmen, type Firma } from "@/data/firmen";
-import { FirmaCard, MoosburgCardBadge, MomaBadge } from "@/components/FirmaCard";
+import { FirmaCard, FirmenLegende } from "@/components/FirmaCard";
 import { Klecks } from "@/components/Klecks";
 import { Beispiel } from "@/components/Beispiel";
 import {
@@ -298,15 +298,7 @@ export function Mobilitaet() {
             </div>
 
             {/* ── Legende oben, vor den Anbieter-Sektionen ─────────── */}
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-ink-muted">
-              <span className="font-display">Legende:</span>
-              <span className="inline-flex items-center gap-1.5">
-                <MomaBadge /> <span>Mitglied der Moosburg Marketing eG</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <MoosburgCardBadge /> <span>akzeptiert die Moosburg-Card</span>
-              </span>
-            </div>
+            <FirmenLegende />
 
             {/* ── Werkstätten & Autohäuser ───────────────────────── */}
             <SectionHeader id="werkstaetten" icon={Factory} accent="rb-8"
@@ -346,29 +338,14 @@ export function Mobilitaet() {
               </Link>
             </section>
 
-            <section>
-              <div className="eyebrow text-ink-muted">Quick-Links</div>
-              <ul className="mt-3 space-y-2 text-sm">
-                <li>
-                  <Link to="/lebenslage/auto-verkehr" className="group flex items-center justify-between gap-2 text-ink hover:text-red-700">
-                    <span>Lebenslage: Auto & Verkehr</span>
-                    <CaretRight className="h-3.5 w-3.5 shrink-0" weight="regular" />
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/rathaus/termin-buchen" className="group flex items-center justify-between gap-2 text-ink hover:text-red-700">
-                    <span>KFZ-Termin bei der Zulassungs­behörde</span>
-                    <CaretRight className="h-3.5 w-3.5 shrink-0" weight="regular" />
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/mein-moosburg/umwelt" className="group flex items-center justify-between gap-2 text-ink hover:text-red-700">
-                    <span>Klimaschutz & E-Mobilität</span>
-                    <CaretRight className="h-3.5 w-3.5 shrink-0" weight="regular" />
-                  </Link>
-                </li>
-              </ul>
-            </section>
+            <LinkListe
+              titel="Quick-Links"
+              links={[
+                { label: "Lebenslage: Auto & Verkehr", to: "/lebenslage/auto-verkehr" },
+                { label: "KFZ-Termin bei der Zulassungs­behörde", to: "/rathaus/termin-buchen" },
+                { label: "Klimaschutz & E-Mobilität", to: "/mein-moosburg/umwelt" },
+              ]}
+            />
 
             <section className="rounded-xl border border-ink-line/40 bg-cream-dark/30 p-4 text-xs text-ink-soft">
               <p>

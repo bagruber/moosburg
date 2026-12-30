@@ -11,7 +11,7 @@ import {
 import { PageHeader } from "@/components/PageHeader";
 import { findRoute } from "@/routes";
 import { firmen, firmenKategorien, type Firma } from "@/data/firmen";
-import { FirmaCard, MoosburgCardBadge, MomaBadge } from "@/components/FirmaCard";
+import { FirmaCard, FirmenLegende } from "@/components/FirmaCard";
 import { cn } from "@/lib/cn";
 
 const route = findRoute("mein-moosburg/firmen")!;
@@ -190,14 +190,7 @@ export function Firmen() {
         </div>
 
         {/* Legend */}
-        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-ink-muted">
-          <span className="font-display">Legende:</span>
-          <span className="inline-flex items-center gap-1.5">
-            <MomaBadge /> <span>Mitglied der Moosburg Marketing eG</span>
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <MoosburgCardBadge /> <span>akzeptiert die Moosburg-Card</span>
-          </span>
+        <FirmenLegende className="mt-6">
           <a
             href="https://meinmoosburg.de/digitale-stadt/eintrag-aendern/"
             target="_blank" rel="noreferrer"
@@ -206,7 +199,7 @@ export function Firmen() {
             Eintrag hinzufügen / ändern
             <ArrowSquareOut className="h-3 w-3" weight="regular" />
           </a>
-        </div>
+        </FirmenLegende>
 
         {filtered.length === 0 ? (
           <p className="py-16 text-center text-ink-muted">

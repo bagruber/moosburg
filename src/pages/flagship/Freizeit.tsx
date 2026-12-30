@@ -12,7 +12,6 @@ import {
   UsersThree,
   UserCheck,
   ArrowSquareOut,
-  CaretRight,
   MapPin,
   ArrowRight,
   BabyCarriage,
@@ -20,6 +19,8 @@ import {
   CalendarDots,
 } from "@phosphor-icons/react";
 import { PageHeader } from "@/components/PageHeader";
+import { FirmenAbschnitt } from "@/components/FirmenAbschnitt";
+import { LinkListe } from "@/components/LinkListe";
 import { SectionHeader } from "@/components/SectionHeader";
 import { SpotlightSection } from "@/components/SpotlightSection";
 import { Reveal } from "@/components/Reveal";
@@ -28,7 +29,7 @@ import { TipCard } from "@/components/TipCard";
 import { NavTab, type NavItem } from "@/components/SectionNav";
 import { findRoute } from "@/routes";
 import { firmen, type Firma } from "@/data/firmen";
-import { FirmaCard, MoosburgCardBadge, MomaBadge, FairTradeBadge } from "@/components/FirmaCard";
+import { FirmenLegende } from "@/components/FirmaCard";
 import { BildEffekt } from "@/components/BildEffekt";
 import { Bildunterschrift } from "@/components/Bildunterschrift";
 import { BILDER, bildQuellen } from "@/data/bilder";
@@ -236,18 +237,7 @@ export function Freizeit() {
             </Reveal>
 
             {/* Legend just before the firma sections */}
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-ink-muted">
-              <span className="font-display">Legende:</span>
-              <span className="inline-flex items-center gap-1.5">
-                <MomaBadge /> <span>Moosburg Marketing eG</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <MoosburgCardBadge /> <span>Moosburg-Card</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <FairTradeBadge /> <span>Fair-Trade-Partner</span>
-              </span>
-            </div>
+            <FirmenLegende fairTrade />
 
             {/* Profile-driven hint */}
             {profile.hasChildren && (
@@ -261,68 +251,23 @@ export function Freizeit() {
               />
             )}
 
-            {SECTIONS.map((s) => {
-              const matches = firmen.filter(s.match);
-              matches.sort((a, b) =>
-                Number(b.moma_mitglied) - Number(a.moma_mitglied) || a.name.localeCompare(b.name),
-              );
-              return (
-                <Reveal key={s.id}>
-                  <section id={s.id} className="scroll-mt-40">
-                    {/* Ohne Kategoriezeile: sie trug woertlich dasselbe wie
-                        die Ueberschrift darunter. */}
-                    <SectionHeader heading={s.label} />
-                    <p className="-mt-3 max-w-3xl text-base text-ink-soft">{s.lead}</p>
-                    {matches.length === 0 ? (
-                      <p className="mt-6 rounded-xl border border-ink-line/40 bg-cream-dark/30 px-4 py-3 text-sm text-ink-muted">
-                        Aktuell kein Eintrag.
-                      </p>
-                    ) : (
-                      <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-                        {matches.map((f) => (
-                          <li key={f.id}>
-                            <FirmaCard firma={f} variant="compact" />
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </section>
-                </Reveal>
-              );
-            })}
+            {SECTIONS.map((s) => (
+              <FirmenAbschnitt key={s.id} id={s.id} titel={s.label} lead={s.lead} firmen={firmen.filter(s.match)} />
+            ))}
           </div>
 
           {/* ── Sidebar ─────────────────────────────────────────────── */}
           <aside className="space-y-6">
-            <section className="rounded-xl border border-gold-500/30 bg-gold-100/40 p-5">
-              <div className="eyebrow text-gold-700">Quick-Links</div>
-              <ul className="mt-3 space-y-2 text-sm">
-                <li>
-                  <Link to="/mein-moosburg/veranstaltungen" className="group flex items-center justify-between gap-2 text-ink hover:text-red-700">
-                    <span>Was ist los?: Veranstaltungen</span>
-                    <CaretRight className="h-3.5 w-3.5 shrink-0" weight="regular" />
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/zu-besuch/entdecken" className="group flex items-center justify-between gap-2 text-ink hover:text-red-700">
-                    <span>Sehens­würdig­keiten (Zu Besuch)</span>
-                    <CaretRight className="h-3.5 w-3.5 shrink-0" weight="regular" />
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/mein-moosburg/familie" className="group flex items-center justify-between gap-2 text-ink hover:text-red-700">
-                    <span>Familie & Bildung</span>
-                    <CaretRight className="h-3.5 w-3.5 shrink-0" weight="regular" />
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/mein-moosburg/firmen" className="group flex items-center justify-between gap-2 text-ink hover:text-red-700">
-                    <span>Firmen­verzeichnis komplett</span>
-                    <CaretRight className="h-3.5 w-3.5 shrink-0" weight="regular" />
-                  </Link>
-                </li>
-              </ul>
-            </section>
+            <LinkListe
+              titel="Quick-Links"
+              betont
+              links={[
+                { label: "Was ist los?: Veranstaltungen", to: "/mein-moosburg/veranstaltungen" },
+                { label: "Sehens­würdig­keiten (Zu Besuch)", to: "/zu-besuch/entdecken" },
+                { label: "Familie & Bildung", to: "/mein-moosburg/familie" },
+                { label: "Firmen­verzeichnis komplett", to: "/mein-moosburg/firmen" },
+              ]}
+            />
 
             <section className="rounded-xl border border-ink-line/50 bg-white p-5">
               <div className="flex items-start gap-3">

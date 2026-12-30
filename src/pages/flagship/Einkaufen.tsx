@@ -8,12 +8,12 @@ import {
   Leaf,
   Package,
   ArrowRight,
-  CaretRight,
   BabyCarriage,
   PawPrint,
   ShoppingBag,
 } from "@phosphor-icons/react";
 import { PageHeader } from "@/components/PageHeader";
+import { LinkListe } from "@/components/LinkListe";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Reveal } from "@/components/Reveal";
 import { HeuteBanner } from "@/components/HeuteBanner";
@@ -22,7 +22,7 @@ import { SpotlightSection } from "@/components/SpotlightSection";
 import { useAppState } from "@/state/AppState";
 import { findRoute } from "@/routes";
 import { firmen } from "@/data/firmen";
-import { FirmaCard, MoosburgCardBadge, MomaBadge } from "@/components/FirmaCard";
+import { FirmaCard, FirmenLegende } from "@/components/FirmaCard";
 import { Diptychon } from "@/components/Diptychon";
 import { cn } from "@/lib/cn";
 
@@ -184,15 +184,7 @@ export function Einkaufen() {
             </Reveal>
 
             {/* Legend */}
-            <div className="-mt-10 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-ink-muted">
-              <span className="font-display">Legende:</span>
-              <span className="inline-flex items-center gap-1.5">
-                <MomaBadge /> <span>Moosburg Marketing eG</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <MoosburgCardBadge /> <span>akzeptiert Moosburg-Card</span>
-              </span>
-            </div>
+            <FirmenLegende className="-mt-10" />
 
             <Reveal as="ul" className="-mt-10 grid gap-3 sm:grid-cols-2">
               {visibleGeschaefte.map((f) => (
@@ -294,29 +286,15 @@ export function Einkaufen() {
 
           {/* ── Sidebar ─────────────────────────────────────────────── */}
           <aside className="space-y-6">
-            <section className="rounded-xl border border-gold-500/30 bg-gold-100/40 p-5">
-              <div className="eyebrow text-gold-700">Quick-Links</div>
-              <ul className="mt-3 space-y-2 text-sm">
-                <li>
-                  <Link to="/mein-moosburg/firmen" className="group flex items-center justify-between gap-2 text-ink hover:text-red-700">
-                    <span>Komplettes Firmen­verzeichnis</span>
-                    <CaretRight className="h-3.5 w-3.5 shrink-0" weight="regular" />
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/mein-moosburg/essen" className="group flex items-center justify-between gap-2 text-ink hover:text-red-700">
-                    <span>Essen & Trinken</span>
-                    <CaretRight className="h-3.5 w-3.5 shrink-0" weight="regular" />
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/mein-moosburg/veranstaltungen" className="group flex items-center justify-between gap-2 text-ink hover:text-red-700">
-                    <span>Märkte & Veranstaltungen</span>
-                    <CaretRight className="h-3.5 w-3.5 shrink-0" weight="regular" />
-                  </Link>
-                </li>
-              </ul>
-            </section>
+            <LinkListe
+              titel="Quick-Links"
+              betont
+              links={[
+                { label: "Komplettes Firmen­verzeichnis", to: "/mein-moosburg/firmen" },
+                { label: "Essen & Trinken", to: "/mein-moosburg/essen" },
+                { label: "Märkte & Veranstaltungen", to: "/mein-moosburg/veranstaltungen" },
+              ]}
+            />
 
             <TipCard
               icon={Leaf}

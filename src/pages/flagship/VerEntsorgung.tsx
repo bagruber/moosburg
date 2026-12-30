@@ -16,6 +16,7 @@ import {
   FileText,
 } from "@phosphor-icons/react";
 import { PageHeader } from "@/components/PageHeader";
+import { LinkListe } from "@/components/LinkListe";
 import { findRoute } from "@/routes";
 import { findAnsprechpartner } from "@/data/ansprechpartner";
 import { AnsprechpartnerCard, AnsprechpartnerStrip } from "@/components/AnsprechpartnerCard";
@@ -425,29 +426,15 @@ export function VerEntsorgung() {
 
           {/* ── Sidebar ───────────────────────────────────────────── */}
           <aside className="space-y-6">
-            <section className="rounded-xl border border-gold-500/30 bg-gold-100/40 p-5">
-              <div className="eyebrow text-gold-700">Schnellzugriff</div>
-              <ul className="mt-3 space-y-2 text-sm">
-                <li>
-                  <Link to="/konto" className="group flex items-center justify-between gap-2 text-ink hover:text-red-700">
-                    <span>Mein persönlicher Abfallkalender</span>
-                    <ArrowRight className="h-3.5 w-3.5 shrink-0" weight="regular" />
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/rathaus/online-dienste" className="group flex items-center justify-between gap-2 text-ink hover:text-red-700">
-                    <span>Sperrmüll-Anmeldung</span>
-                    <ArrowRight className="h-3.5 w-3.5 shrink-0" weight="regular" />
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/mitgestalten/maengel-melden" className="group flex items-center justify-between gap-2 text-ink hover:text-red-700">
-                    <span>Defekten Container melden</span>
-                    <ArrowRight className="h-3.5 w-3.5 shrink-0" weight="regular" />
-                  </Link>
-                </li>
-              </ul>
-            </section>
+            <LinkListe
+              titel="Schnellzugriff"
+              betont
+              links={[
+                { label: "Mein persönlicher Abfallkalender", to: "/konto" },
+                { label: "Sperrmüll-Anmeldung", to: "/rathaus/online-dienste" },
+                { label: "Defekten Container melden", to: "/mitgestalten/maengel-melden" },
+              ]}
+            />
 
             <section>
               <div className="eyebrow text-ink-muted">Externe Anlaufstelle</div>

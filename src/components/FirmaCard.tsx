@@ -7,6 +7,7 @@ import {
   Star,
   Leaf,
 } from "@phosphor-icons/react";
+import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import type { Firma } from "@/data/firmen";
 
@@ -110,6 +111,39 @@ export function MomaBadge({ className }: { className?: string }) {
       <Star className="h-2.5 w-2.5" weight="bold" />
       MoMa
     </span>
+  );
+}
+
+/**
+ * Erklärt die Marken an den Firmenkarten. Steht über jeder Liste von
+ * Betrieben, überall mit demselben Wortlaut. `fairTrade` nur dort, wo die
+ * Liste Fair-Trade-Partner enthalten kann.
+ */
+export function FirmenLegende({
+  fairTrade = false,
+  className,
+  children,
+}: {
+  fairTrade?: boolean;
+  className?: string;
+  children?: ReactNode;
+}) {
+  return (
+    <div className={cn("flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-ink-muted", className)}>
+      <span className="font-display">Legende:</span>
+      <span className="inline-flex items-center gap-1.5">
+        <MomaBadge /> <span>Mitglied der Moosburg Marketing eG</span>
+      </span>
+      <span className="inline-flex items-center gap-1.5">
+        <MoosburgCardBadge /> <span>akzeptiert die Moosburg-Card</span>
+      </span>
+      {fairTrade && (
+        <span className="inline-flex items-center gap-1.5">
+          <FairTradeBadge /> <span>Fair-Trade-Partner</span>
+        </span>
+      )}
+      {children}
+    </div>
   );
 }
 

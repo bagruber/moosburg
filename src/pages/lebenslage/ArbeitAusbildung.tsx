@@ -7,9 +7,9 @@ import {
   Storefront,
   ArrowRight,
   ArrowSquareOut,
-  CaretRight,
 } from "@phosphor-icons/react";
 import { PageHeader } from "@/components/PageHeader";
+import { RelatedLink } from "@/components/RelatedLink";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/cn";
@@ -163,17 +163,5 @@ export function ArbeitAusbildung() {
         </div>
       </section>
     </>
-  );
-}
-
-function RelatedLink({ to, label }: { to: string; label: string }) {
-  return (
-    <Link
-      to={to}
-      className="group flex items-center justify-between gap-3 rounded-xl border border-ink-line/70 bg-cream px-5 py-4 transition hover:border-red-500/40"
-    >
-      <span className="card-title text-ink">{label}</span>
-      <CaretRight className="h-4 w-4 shrink-0 text-ink-muted transition group-hover:translate-x-0.5 group-hover:text-red-700" weight="regular" />
-    </Link>
   );
 }

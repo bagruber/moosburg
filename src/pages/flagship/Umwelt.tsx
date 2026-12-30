@@ -10,12 +10,12 @@ import {
   Factory,
   Calendar,
   ArrowSquareOut,
-  CaretRight,
   ArrowRight,
   GraduationCap,
   Bicycle,
 } from "@phosphor-icons/react";
 import { PageHeader } from "@/components/PageHeader";
+import { LinkListe } from "@/components/LinkListe";
 import { HeuteBanner } from "@/components/HeuteBanner";
 import { NavTab, type NavItem } from "@/components/SectionNav";
 import { findRoute } from "@/routes";
@@ -193,36 +193,15 @@ export function Umwelt() {
               </p>
             </section>
 
-            <section>
-              <div className="eyebrow text-ink-muted">Quick-Links</div>
-              <ul className="mt-3 space-y-2 text-sm">
-                <li>
-                  <Link to="/mein-moosburg/mobilitaet" className="group flex items-center justify-between gap-2 text-ink hover:text-red-700">
-                    <span>Mobilität & Verkehr</span>
-                    <CaretRight className="h-3.5 w-3.5 shrink-0" weight="regular" />
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/mein-moosburg/einkaufen" className="group flex items-center justify-between gap-2 text-ink hover:text-red-700">
-                    <span>Fair-Trade & lokales Einkaufen</span>
-                    <CaretRight className="h-3.5 w-3.5 shrink-0" weight="regular" />
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/rathaus/satzungen?lebenslage=natur" className="group flex items-center justify-between gap-2 text-ink hover:text-red-700">
-                    <span>Stadtgrünverordnung & Naturschutz­regeln</span>
-                    <CaretRight className="h-3.5 w-3.5 shrink-0" weight="regular" />
-                  </Link>
-                </li>
-                <li>
-                  <a href="https://www.moosburg.de/klimaschutz" target="_blank" rel="noreferrer"
-                    className="group flex items-center justify-between gap-2 text-ink hover:text-red-700">
-                    <span>Klimaschutz-Übersicht (Stadtseite)</span>
-                    <ArrowSquareOut className="h-3.5 w-3.5 shrink-0" weight="regular" />
-                  </a>
-                </li>
-              </ul>
-            </section>
+            <LinkListe
+              titel="Quick-Links"
+              links={[
+                { label: "Mobilität & Verkehr", to: "/mein-moosburg/mobilitaet" },
+                { label: "Fair-Trade & lokales Einkaufen", to: "/mein-moosburg/einkaufen" },
+                { label: "Stadtgrünverordnung & Naturschutz­regeln", to: "/rathaus/satzungen?lebenslage=natur" },
+                { label: "Klimaschutz-Übersicht (Stadtseite)", href: "https://www.moosburg.de/klimaschutz" },
+              ]}
+            />
 
             <section className="rounded-xl border border-ink-line/40 bg-cream-dark/30 p-4 text-xs text-ink-soft">
               <p>
